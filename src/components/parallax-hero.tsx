@@ -55,7 +55,7 @@ export default function ParallaxHero() {
 
                     {/* Subtitle */}
                     <p className="font-sans text-lg md:text-xl text-white/80 max-w-lg font-light leading-relaxed mb-10">
-                        International real estate development, brokerage, and investment solutions trusted by investors worldwide.
+                        Vertically integrated real estate development, brokerage, and investment solutions — from deal sourcing to exit strategy.
                     </p>
 
                     {/* CTA Buttons */}
@@ -78,18 +78,18 @@ export default function ParallaxHero() {
                 {/* Trust Indicators */}
                 <div className="mt-20 flex flex-wrap gap-8 md:gap-12">
                     <div>
-                        <div className="text-3xl md:text-4xl font-serif text-white font-medium">25+</div>
+                        <div className="text-3xl md:text-4xl font-serif text-white font-medium">12+</div>
                         <div className="text-white/50 text-xs tracking-widest uppercase mt-1">Years Experience</div>
                     </div>
                     <div className="w-px h-12 bg-white/20 hidden md:block" />
                     <div>
-                        <div className="text-3xl md:text-4xl font-serif text-white font-medium">$7B+</div>
-                        <div className="text-white/50 text-xs tracking-widest uppercase mt-1">Portfolio Value</div>
+                        <div className="text-3xl md:text-4xl font-serif text-white font-medium">41+</div>
+                        <div className="text-white/50 text-xs tracking-widest uppercase mt-1">Team Members</div>
                     </div>
                     <div className="w-px h-12 bg-white/20 hidden md:block" />
                     <div>
-                        <div className="text-3xl md:text-4xl font-serif text-white font-medium">15+</div>
-                        <div className="text-white/50 text-xs tracking-widest uppercase mt-1">Countries</div>
+                        <div className="text-3xl md:text-4xl font-serif text-white font-medium">14+</div>
+                        <div className="text-white/50 text-xs tracking-widest uppercase mt-1">Active Projects</div>
                     </div>
                 </div>
             </div>

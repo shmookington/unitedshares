@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import WhatsAppButton from "@/components/whatsapp-button";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -14,7 +15,7 @@ const playfairDisplay = Playfair_Display({
 
 export const metadata: Metadata = {
   title: "United Shares | Real Estate & Investments",
-  description: "International real estate investment, development, and brokerage. Trusted since 1998.",
+  description: "Vertically integrated real estate development, brokerage, and investment solutions. 12+ years, 41+ team members, 14+ active projects worldwide.",
 };
 
 export default function RootLayout({
@@ -28,6 +29,7 @@ export default function RootLayout({
         className={`${inter.variable} ${playfairDisplay.variable} antialiased bg-white text-navy font-sans`}
       >
         {children}
+        <WhatsAppButton />
       </body>
     </html>
   );
