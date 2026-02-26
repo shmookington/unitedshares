@@ -1,9 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { TrendingUp, MapPin, Calendar, Clock, Percent, DollarSign, Building, Users, ArrowUpRight, Send } from "lucide-react";
+import { MapPin, Calendar, Clock, Percent, DollarSign, Building, Send, TrendingUp } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import Navbar from "@/components/navbar";
 import FooterSection from "@/components/footer-section";
@@ -94,194 +92,141 @@ export default function InvestmentsPage() {
     };
 
     return (
-        <main className="min-h-screen bg-obsidian text-pearl font-sans selection:bg-gold selection:text-obsidian">
+        <main className="min-h-screen bg-white text-navy font-sans">
             <Navbar />
 
             {/* Hero */}
-            <section className="relative pt-32 pb-24 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-obsidian via-[#0A0A0A] to-obsidian" />
-                <div className="absolute top-0 right-0 w-[60vw] h-[50vh] bg-gold/3 blur-[200px] rounded-full pointer-events-none" />
+            <section className="relative pt-32 pb-24 bg-off-white">
+                <div className="max-w-7xl mx-auto px-6 text-center max-w-4xl">
+                    <div className="flex items-center justify-center gap-3 mb-6">
+                        <div className="h-[2px] w-10 bg-gold" />
+                        <span className="text-gold tracking-[0.2em] uppercase text-xs font-semibold">Investments</span>
+                        <div className="h-[2px] w-10 bg-gold" />
+                    </div>
 
-                <div className="max-w-7xl mx-auto px-6 relative z-10">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="text-center max-w-4xl mx-auto"
-                    >
-                        <div className="flex items-center justify-center gap-4 mb-6">
-                            <div className="h-[1px] w-12 bg-gold" />
-                            <span className="text-gold tracking-[0.3em] uppercase text-xs font-medium">Investments</span>
-                            <div className="h-[1px] w-12 bg-gold" />
-                        </div>
+                    <h1 className="font-serif text-4xl md:text-6xl text-navy leading-[1.1] mb-8">
+                        Take Action <span className="text-gold">Now</span>
+                    </h1>
 
-                        <h1 className="font-serif text-5xl md:text-7xl text-pearl leading-[1.1] mb-8">
-                            Take Action <span className="text-gold italic">Now</span>
-                        </h1>
-
-                        <p className="text-pearl/50 text-lg font-light leading-relaxed max-w-2xl mx-auto">
-                            Your future in real estate starts now with United Shares.
-                        </p>
-                    </motion.div>
+                    <p className="text-medium-gray text-lg font-light leading-relaxed max-w-2xl mx-auto">
+                        Your future in real estate starts now with United Shares.
+                    </p>
                 </div>
             </section>
 
             {/* How It Works */}
-            <section className="py-24 border-t border-pearl/5 relative overflow-hidden">
-                <div className="absolute bottom-0 left-0 w-[40vw] h-[30vh] bg-gold/3 blur-[150px] rounded-full pointer-events-none" />
-
-                <div className="max-w-7xl mx-auto px-6 relative z-10">
+            <section className="py-24 bg-white border-t border-border">
+                <div className="max-w-7xl mx-auto px-6">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                        >
+                        <div>
                             <div className="flex items-center gap-3 mb-6">
-                                <div className="h-[1px] w-10 bg-gold" />
-                                <span className="text-gold tracking-widest uppercase text-xs font-medium">How It Works</span>
+                                <div className="h-[2px] w-10 bg-gold" />
+                                <span className="text-gold tracking-widest uppercase text-xs font-semibold">How It Works</span>
                             </div>
 
-                            <h2 className="font-serif text-4xl md:text-5xl text-pearl mb-6">
+                            <h2 className="font-serif text-3xl md:text-5xl text-navy mb-6">
                                 Your Real Estate Investment{" "}
-                                <span className="text-gold italic">Dream</span> Starts Here
+                                <span className="text-gold">Dream</span> Starts Here
                             </h2>
 
-                            <p className="text-pearl/50 font-light text-lg leading-relaxed">
+                            <p className="text-medium-gray font-light text-lg leading-relaxed">
                                 Welcome to the gateway of your real estate investment dreams – United Shares.
                                 We are your trusted partner in navigating the dynamic world of real estate investments.
                                 At United Shares, we understand that every property has a story, and we&apos;re here to help
                                 you find the one that aligns with your vision and financial goals. Join us on this
                                 exciting journey, and let&apos;s build your real estate portfolio together.
                             </p>
-                        </motion.div>
+                        </div>
 
                         {/* Video Embed */}
-                        <motion.div
-                            initial={{ opacity: 0, x: 30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                            className="relative"
-                        >
-                            <div className="bg-[#0A0A0A] border border-pearl/8 rounded-2xl overflow-hidden aspect-video">
-                                <iframe
-                                    src="https://player.vimeo.com/video/880224812?h=12345"
-                                    width="100%"
-                                    height="100%"
-                                    frameBorder="0"
-                                    allow="autoplay; fullscreen; picture-in-picture"
-                                    allowFullScreen
-                                    className="w-full h-full"
-                                    title="United Shares Investments Video"
-                                />
-                            </div>
-                        </motion.div>
+                        <div className="bg-off-white border border-border rounded-2xl overflow-hidden aspect-video shadow-sm">
+                            <iframe
+                                src="https://player.vimeo.com/video/880224812?h=12345"
+                                width="100%"
+                                height="100%"
+                                frameBorder="0"
+                                allow="autoplay; fullscreen; picture-in-picture"
+                                allowFullScreen
+                                className="w-full h-full"
+                                title="United Shares Investments Video"
+                            />
+                        </div>
                     </div>
                 </div>
             </section>
 
             {/* Our Developments */}
-            <section className="py-24 border-t border-pearl/5">
+            <section className="py-24 bg-off-white border-t border-border">
                 <div className="max-w-7xl mx-auto px-6">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="text-center mb-16"
-                    >
-                        <div className="flex items-center justify-center gap-4 mb-6">
-                            <div className="h-[1px] w-12 bg-gold" />
-                            <span className="text-gold tracking-widest uppercase text-sm font-medium">Portfolio</span>
-                            <div className="h-[1px] w-12 bg-gold" />
+                    <div className="text-center mb-16">
+                        <div className="flex items-center justify-center gap-3 mb-4">
+                            <div className="h-[2px] w-10 bg-gold" />
+                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Portfolio</span>
+                            <div className="h-[2px] w-10 bg-gold" />
                         </div>
-                        <h2 className="font-serif text-4xl md:text-5xl text-pearl mb-4">
-                            Our <span className="text-gold italic">Developments</span>
+                        <h2 className="font-serif text-3xl md:text-5xl text-navy mb-4">
+                            Our <span className="text-gold">Developments</span>
                         </h2>
-                        <p className="text-pearl/50 font-light max-w-2xl mx-auto">
-                            Discover a curated selection of meticulously planned, high-quality real estate developments
-                            that showcase our dedication to innovation and sustainability.
+                        <p className="text-medium-gray font-light max-w-2xl mx-auto">
+                            Discover a curated selection of meticulously planned, high-quality real estate developments.
                         </p>
-                    </motion.div>
+                    </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {developments.map((dev, index) => (
-                            <motion.div
+                        {developments.map((dev) => (
+                            <div
                                 key={dev.name}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                                className="group relative"
+                                className="group relative bg-white border border-border rounded-xl overflow-hidden hover:shadow-lg transition-all duration-500"
                             >
-                                <div className="relative bg-[#0A0A0A] border border-pearl/8 rounded-2xl overflow-hidden hover:border-gold/20 transition-all duration-500">
-                                    {/* Status badge */}
-                                    {dev.status !== "active" && (
-                                        <div className={`absolute top-4 right-4 z-20 px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase ${dev.status === "sold"
-                                                ? "bg-burgundy/80 text-pearl"
-                                                : "bg-gold/80 text-obsidian"
-                                            }`}>
-                                            {dev.status === "sold" ? "Sold" : "Coming Soon"}
-                                        </div>
-                                    )}
-
-                                    <div className="relative w-full aspect-[4/3] overflow-hidden">
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent z-10" />
-                                        <div className="absolute inset-0 bg-obsidian/20 flex items-center justify-center">
-                                            <Building className="w-12 h-12 text-pearl/10" />
-                                        </div>
+                                {/* Status badge */}
+                                {dev.status !== "active" && (
+                                    <div className={`absolute top-4 right-4 z-20 px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase ${dev.status === "sold"
+                                        ? "bg-red-500/90 text-white"
+                                        : "bg-gold text-white"
+                                        }`}>
+                                        {dev.status === "sold" ? "Sold" : "Coming Soon"}
                                     </div>
+                                )}
 
-                                    <div className="p-6">
-                                        <h3 className="font-serif text-xl text-pearl mb-2 group-hover:text-gold transition-colors duration-300">
-                                            {dev.name}
-                                        </h3>
-                                        <p className="text-pearl/40 text-sm font-light">{dev.subtitle}</p>
-                                    </div>
+                                <div className="relative w-full aspect-[4/3] overflow-hidden bg-off-white flex items-center justify-center">
+                                    <Building className="w-12 h-12 text-border" />
                                 </div>
-                            </motion.div>
+
+                                <div className="p-6">
+                                    <h3 className="font-serif text-xl text-navy mb-2 group-hover:text-gold transition-colors duration-300">
+                                        {dev.name}
+                                    </h3>
+                                    <p className="text-medium-gray text-sm font-light">{dev.subtitle}</p>
+                                </div>
+                            </div>
                         ))}
                     </div>
                 </div>
             </section>
 
             {/* Invest With Us - Contact Form */}
-            <section className="py-24 border-t border-pearl/5 relative overflow-hidden">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vh] bg-gold/3 blur-[200px] rounded-full pointer-events-none" />
-
-                <div className="max-w-4xl mx-auto px-6 relative z-10">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="text-center mb-12"
-                    >
-                        <div className="flex items-center justify-center gap-4 mb-6">
-                            <div className="h-[1px] w-12 bg-gold" />
-                            <span className="text-gold tracking-widest uppercase text-sm font-medium">Get Started</span>
-                            <div className="h-[1px] w-12 bg-gold" />
+            <section className="py-24 bg-white border-t border-border">
+                <div className="max-w-4xl mx-auto px-6">
+                    <div className="text-center mb-12">
+                        <div className="flex items-center justify-center gap-3 mb-4">
+                            <div className="h-[2px] w-10 bg-gold" />
+                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Get Started</span>
+                            <div className="h-[2px] w-10 bg-gold" />
                         </div>
-                        <h2 className="font-serif text-4xl md:text-5xl text-pearl mb-4">
-                            Invest <span className="text-gold italic">With Us</span>
+                        <h2 className="font-serif text-3xl md:text-5xl text-navy mb-4">
+                            Invest <span className="text-gold">With Us</span>
                         </h2>
-                        <p className="text-pearl/50 font-light max-w-xl mx-auto">
-                            We are committed to helping you achieve your goals and are just a message or call away.
-                            Reach out to us, and let&apos;s start a conversation that can lead to your real estate success.
+                        <p className="text-medium-gray font-light max-w-xl mx-auto">
+                            We are committed to helping you achieve your goals. Reach out to us, and let&apos;s start
+                            a conversation that can lead to your real estate success.
                         </p>
-                    </motion.div>
+                    </div>
 
-                    <motion.form
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
+                    <form
                         onSubmit={handleSubmit}
-                        className="bg-[#0A0A0A] border border-pearl/8 rounded-2xl p-8 md:p-12 space-y-6"
+                        className="bg-off-white border border-border rounded-2xl p-8 md:p-12 space-y-6 shadow-sm"
                     >
-                        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/40 to-transparent rounded-t-2xl" />
+                        <div className="h-1 bg-gold rounded-t-2xl -mt-8 md:-mt-12 -mx-8 md:-mx-12 mb-8 rounded-b-none" />
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {[
@@ -292,97 +237,84 @@ export default function InvestmentsPage() {
                                 { key: "company", label: "Company", type: "text" },
                                 { key: "willingToInvest", label: "Willing To Invest", type: "text" },
                             ].map((field) => (
-                                <div key={field.key} className="relative">
-                                    <label className="text-pearl/30 text-xs tracking-widest uppercase block mb-2">{field.label}</label>
+                                <div key={field.key}>
+                                    <label className="text-medium-gray text-xs tracking-widest uppercase block mb-2 font-medium">{field.label}</label>
                                     <input
                                         type={field.type}
                                         value={formData[field.key as keyof typeof formData]}
                                         onChange={(e) => setFormData({ ...formData, [field.key]: e.target.value })}
-                                        className="w-full bg-obsidian border border-pearl/10 rounded-xl px-5 py-3.5 text-pearl font-light text-sm placeholder-pearl/20 focus:border-gold/40 focus:outline-none transition-colors duration-300"
+                                        className="w-full bg-white border border-border rounded-xl px-5 py-3.5 text-navy font-light text-sm placeholder-medium-gray/40 focus:border-navy/40 focus:outline-none focus:ring-2 focus:ring-navy/10 transition-all duration-300"
                                         placeholder={field.label}
                                     />
                                 </div>
                             ))}
                         </div>
 
-                        <div className="relative">
-                            <label className="text-pearl/30 text-xs tracking-widest uppercase block mb-2">Investment Country</label>
+                        <div>
+                            <label className="text-medium-gray text-xs tracking-widest uppercase block mb-2 font-medium">Investment Country</label>
                             <input
                                 type="text"
                                 value={formData.investmentCountry}
                                 onChange={(e) => setFormData({ ...formData, investmentCountry: e.target.value })}
-                                className="w-full bg-obsidian border border-pearl/10 rounded-xl px-5 py-3.5 text-pearl font-light text-sm placeholder-pearl/20 focus:border-gold/40 focus:outline-none transition-colors duration-300"
+                                className="w-full bg-white border border-border rounded-xl px-5 py-3.5 text-navy font-light text-sm placeholder-medium-gray/40 focus:border-navy/40 focus:outline-none focus:ring-2 focus:ring-navy/10 transition-all duration-300"
                                 placeholder="Investment Country"
                             />
                         </div>
 
-                        <div className="relative">
-                            <label className="text-pearl/30 text-xs tracking-widest uppercase block mb-2">Message</label>
+                        <div>
+                            <label className="text-medium-gray text-xs tracking-widest uppercase block mb-2 font-medium">Message</label>
                             <textarea
                                 value={formData.message}
                                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                 rows={5}
-                                className="w-full bg-obsidian border border-pearl/10 rounded-xl px-5 py-3.5 text-pearl font-light text-sm placeholder-pearl/20 focus:border-gold/40 focus:outline-none transition-colors duration-300 resize-none"
+                                className="w-full bg-white border border-border rounded-xl px-5 py-3.5 text-navy font-light text-sm placeholder-medium-gray/40 focus:border-navy/40 focus:outline-none focus:ring-2 focus:ring-navy/10 transition-all duration-300 resize-none"
                                 placeholder="Tell us about your investment goals..."
                             />
                         </div>
 
                         <button
                             type="submit"
-                            className="inline-flex items-center gap-3 bg-gold text-obsidian px-10 py-4 rounded-full text-sm font-medium tracking-wider uppercase hover:bg-gold/90 transition-all duration-300 w-full justify-center md:w-auto"
+                            className="inline-flex items-center gap-3 bg-navy text-white px-10 py-4 rounded-lg text-sm font-medium tracking-wider uppercase hover:bg-navy-light transition-all duration-300 w-full justify-center md:w-auto"
                         >
                             <Send className="w-4 h-4" />
                             Send My Message
                         </button>
-                    </motion.form>
+                    </form>
                 </div>
             </section>
 
             {/* Crowdfunded Projects */}
-            <section className="py-24 border-t border-pearl/5">
+            <section className="py-24 bg-off-white border-t border-border">
                 <div className="max-w-7xl mx-auto px-6">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="text-center mb-16"
-                    >
-                        <div className="flex items-center justify-center gap-4 mb-6">
-                            <div className="h-[1px] w-12 bg-gold" />
-                            <span className="text-gold tracking-widest uppercase text-sm font-medium">Track Record</span>
-                            <div className="h-[1px] w-12 bg-gold" />
+                    <div className="text-center mb-16">
+                        <div className="flex items-center justify-center gap-3 mb-4">
+                            <div className="h-[2px] w-10 bg-gold" />
+                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Track Record</span>
+                            <div className="h-[2px] w-10 bg-gold" />
                         </div>
-                        <h2 className="font-serif text-4xl md:text-5xl text-pearl mb-4">
-                            Crowdfunded <span className="text-gold italic">Projects</span>
+                        <h2 className="font-serif text-3xl md:text-5xl text-navy mb-4">
+                            Crowdfunded <span className="text-gold">Projects</span>
                         </h2>
-                    </motion.div>
+                    </div>
 
-                    {/* Table View */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-[#0A0A0A] border border-pearl/8 rounded-2xl overflow-hidden"
-                    >
+                    <div className="bg-white border border-border rounded-2xl overflow-hidden shadow-sm">
                         <div className="overflow-x-auto">
                             <table className="w-full">
                                 <thead>
-                                    <tr className="border-b border-pearl/8">
-                                        <th className="text-left text-pearl/30 text-xs tracking-widest uppercase font-medium px-6 py-4">
+                                    <tr className="border-b border-border bg-off-white">
+                                        <th className="text-left text-medium-gray text-xs tracking-widest uppercase font-semibold px-6 py-4">
                                             <div className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5" /> Location</div>
                                         </th>
-                                        <th className="text-left text-pearl/30 text-xs tracking-widest uppercase font-medium px-6 py-4">
+                                        <th className="text-left text-medium-gray text-xs tracking-widest uppercase font-semibold px-6 py-4">
                                             <div className="flex items-center gap-2"><DollarSign className="w-3.5 h-3.5" /> Investment</div>
                                         </th>
-                                        <th className="text-left text-pearl/30 text-xs tracking-widest uppercase font-medium px-6 py-4 hidden md:table-cell">
+                                        <th className="text-left text-medium-gray text-xs tracking-widest uppercase font-semibold px-6 py-4 hidden md:table-cell">
                                             <div className="flex items-center gap-2"><Calendar className="w-3.5 h-3.5" /> Date</div>
                                         </th>
-                                        <th className="text-left text-pearl/30 text-xs tracking-widest uppercase font-medium px-6 py-4 hidden lg:table-cell">
+                                        <th className="text-left text-medium-gray text-xs tracking-widest uppercase font-semibold px-6 py-4 hidden lg:table-cell">
                                             <div className="flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Duration</div>
                                         </th>
-                                        <th className="text-right text-pearl/30 text-xs tracking-widest uppercase font-medium px-6 py-4">
+                                        <th className="text-right text-medium-gray text-xs tracking-widest uppercase font-semibold px-6 py-4">
                                             <div className="flex items-center gap-2 justify-end"><Percent className="w-3.5 h-3.5" /> ROI</div>
                                         </th>
                                     </tr>
@@ -391,14 +323,14 @@ export default function InvestmentsPage() {
                                     {crowdfundedProjects.map((project, index) => (
                                         <tr
                                             key={index}
-                                            className="border-b border-pearl/5 last:border-none hover:bg-pearl/3 transition-colors duration-200"
+                                            className="border-b border-border/50 last:border-none hover:bg-off-white transition-colors duration-200"
                                         >
-                                            <td className="px-6 py-4 text-pearl/70 text-sm font-light">{project.location}</td>
-                                            <td className="px-6 py-4 text-pearl text-sm font-medium">{project.investment}</td>
-                                            <td className="px-6 py-4 text-pearl/40 text-sm font-light hidden md:table-cell">{project.date}</td>
-                                            <td className="px-6 py-4 text-pearl/40 text-sm font-light hidden lg:table-cell">{project.duration}</td>
+                                            <td className="px-6 py-4 text-navy/70 text-sm font-light">{project.location}</td>
+                                            <td className="px-6 py-4 text-navy text-sm font-medium">{project.investment}</td>
+                                            <td className="px-6 py-4 text-medium-gray text-sm font-light hidden md:table-cell">{project.date}</td>
+                                            <td className="px-6 py-4 text-medium-gray text-sm font-light hidden lg:table-cell">{project.duration}</td>
                                             <td className="px-6 py-4 text-right">
-                                                <span className="text-emerald-400 text-sm font-medium bg-emerald-400/10 px-3 py-1 rounded-full">
+                                                <span className="text-emerald-600 text-sm font-medium bg-emerald-50 px-3 py-1 rounded-full">
                                                     {project.roi}
                                                 </span>
                                             </td>
@@ -407,49 +339,37 @@ export default function InvestmentsPage() {
                                 </tbody>
                             </table>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 
             {/* Partners & Affiliates */}
-            <section className="py-24 border-t border-pearl/5 relative overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[40vw] h-[20vh] bg-gold/3 blur-[150px] rounded-full pointer-events-none" />
-
-                <div className="max-w-5xl mx-auto px-6 relative z-10">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="text-center mb-16"
-                    >
-                        <div className="flex items-center justify-center gap-4 mb-6">
-                            <div className="h-[1px] w-12 bg-gold" />
-                            <span className="text-gold tracking-widest uppercase text-sm font-medium">Trusted By</span>
-                            <div className="h-[1px] w-12 bg-gold" />
+            <section className="py-24 bg-white border-t border-border">
+                <div className="max-w-5xl mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <div className="flex items-center justify-center gap-3 mb-4">
+                            <div className="h-[2px] w-10 bg-gold" />
+                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Trusted By</span>
+                            <div className="h-[2px] w-10 bg-gold" />
                         </div>
-                        <h2 className="font-serif text-4xl md:text-5xl text-pearl mb-4">
-                            Our Partners & <span className="text-gold italic">Affiliates</span>
+                        <h2 className="font-serif text-3xl md:text-5xl text-navy mb-4">
+                            Our Partners & <span className="text-gold">Affiliates</span>
                         </h2>
-                        <p className="text-pearl/50 font-light max-w-xl mx-auto">
+                        <p className="text-medium-gray font-light max-w-xl mx-auto">
                             We&apos;re very proud to have as our partners and affiliates some of the most established names in the industry.
                         </p>
-                    </motion.div>
+                    </div>
 
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                        {partners.map((partner, index) => (
-                            <motion.div
+                        {partners.map((partner) => (
+                            <div
                                 key={partner}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.4, delay: index * 0.08 }}
-                                className="bg-[#0A0A0A] border border-pearl/8 rounded-xl p-8 flex items-center justify-center hover:border-gold/20 transition-all duration-500 group"
+                                className="bg-off-white border border-border rounded-xl p-8 flex items-center justify-center hover:shadow-lg hover:border-navy/15 transition-all duration-500 group"
                             >
-                                <span className="text-pearl/40 text-sm tracking-wider font-light text-center group-hover:text-pearl/70 transition-colors duration-300">
+                                <span className="text-navy/50 text-sm tracking-wider font-medium text-center group-hover:text-navy transition-colors duration-300">
                                     {partner}
                                 </span>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 </div>

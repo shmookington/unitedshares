@@ -13,7 +13,7 @@ import Navbar from "@/components/navbar";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-obsidian text-pearl font-sans selection:bg-gold selection:text-obsidian">
+    <main className="min-h-screen bg-white text-navy font-sans">
       <Navbar />
       <ParallaxHero />
 
@@ -38,15 +38,13 @@ export default function Home() {
       {/* 8. Leadership */}
       <LeadershipSection />
 
-      {/* 9. The Family (Team) */}
-
-      {/* 10. Partners & Ecosystem */}
+      {/* 9. Partners & Ecosystem */}
       <PartnersSection />
 
-      {/* 11. FAQ */}
+      {/* 10. FAQ */}
       <FaqSection />
 
-      {/* 12. Footer */}
+      {/* 11. Footer */}
       <FooterSection />
     </main>
   );

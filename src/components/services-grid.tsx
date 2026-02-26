@@ -1,77 +1,58 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Key, LineChart, Home, Briefcase, Building2, ShieldCheck } from "lucide-react";
 
 const services = [
-    { name: "Buy", icon: Home, desc: "Acquire premium assets tailored to your sovereign lifestyle." },
-    { name: "Sell", icon: Key, desc: "Discreet and highly targeted sales of luxury real estate." },
-    { name: "Develop", icon: Building2, desc: "Transform visionary concepts into physical landmarks." },
+    { name: "Buy", icon: Home, desc: "Acquire premium properties tailored to your lifestyle and investment goals." },
+    { name: "Sell", icon: Key, desc: "Strategic, targeted sales of luxury real estate with maximum return." },
+    { name: "Develop", icon: Building2, desc: "Transform visionary concepts into landmark developments." },
     { name: "Invest", icon: LineChart, desc: "Strategic placements yielding high-tier financial returns." },
     { name: "Rent", icon: Briefcase, desc: "Exclusive leasing for short-term and long-term residencies." },
-    { name: "Manage", icon: ShieldCheck, desc: "Comprehensive oversight ensuring asset preservation." },
+    { name: "Manage", icon: ShieldCheck, desc: "Comprehensive asset management ensuring preservation and growth." },
 ];
 
 export default function ServicesGrid() {
     return (
-        <section id="brokerage" className="py-32 bg-obsidian relative border-t border-pearl/5">
-
+        <section id="brokerage" className="py-24 bg-white">
             <div className="max-w-7xl mx-auto px-6">
 
                 {/* Header */}
-                <div className="flex flex-col md:flex-row gap-12 justify-between items-start mb-24">
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="md:w-1/2"
-                    >
-                        <h2 className="font-serif text-4xl md:text-5xl text-pearl leading-tight">
-                            Helping you with all of your real estate needs <span className="text-gold italic">since 1998</span>.
+                <div className="flex flex-col md:flex-row gap-12 justify-between items-start mb-16">
+                    <div className="md:w-1/2">
+                        <div className="flex items-center gap-3 mb-4">
+                            <div className="h-[2px] w-10 bg-gold" />
+                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Our Services</span>
+                        </div>
+                        <h2 className="font-serif text-3xl md:text-5xl text-navy leading-tight">
+                            Helping you with all of your real estate needs <span className="text-gold">since 1998</span>.
                         </h2>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="md:w-1/2"
-                    >
-                        <p className="font-sans text-pearl/60 text-lg font-light leading-relaxed">
-                            Our commitment to excellence and expertise ensures your real estate needs are met with precision and care. Whether you are expanding your portfolio or seeking an exclusive residence, we deliver outstanding service.
+                    </div>
+                    <div className="md:w-1/2 flex items-end">
+                        <p className="text-medium-gray text-base font-light leading-relaxed">
+                            Our commitment to excellence and expertise ensures your real estate needs are met with precision and care. Whether expanding your portfolio or seeking an exclusive residence, we deliver outstanding service.
                         </p>
-                    </motion.div>
+                    </div>
                 </div>
 
-                {/* Architectural Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-pearl/10 rounded-2xl overflow-hidden border border-pearl/10">
-                    {services.map((service, index) => (
-                        <motion.div
+                {/* Services Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {services.map((service) => (
+                        <div
                             key={service.name}
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="bg-obsidian p-12 group hover:bg-[#0A0A0A] transition-colors duration-500 relative cursor-pointer"
+                            className="bg-off-white border border-border rounded-xl p-8 group hover:bg-navy hover:border-navy transition-all duration-500 cursor-pointer"
                         >
-                            {/* Corner Accent */}
-                            <div className="absolute top-0 right-0 w-8 h-8 bg-gradient-to-bl from-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <service.icon className="w-8 h-8 text-gold mb-6" />
 
-                            <service.icon className="w-8 h-8 text-pearl/40 group-hover:text-gold transition-colors duration-500 mb-8" />
-
-                            <h3 className="font-sans text-2xl text-pearl font-medium tracking-wide uppercase mb-4">
+                            <h3 className="font-sans text-xl text-navy font-semibold tracking-wide uppercase mb-3 group-hover:text-white transition-colors duration-500">
                                 {service.name}
                             </h3>
 
-                            <p className="text-pearl/50 font-light leading-relaxed group-hover:text-pearl/80 transition-colors duration-500">
+                            <p className="text-medium-gray font-light leading-relaxed group-hover:text-white/70 transition-colors duration-500">
                                 {service.desc}
                             </p>
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
-
             </div>
         </section>
     );

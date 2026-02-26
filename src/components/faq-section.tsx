@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
@@ -27,61 +26,54 @@ export default function FaqSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
-        <section id="faq" className="py-32 bg-obsidian relative border-t border-pearl/5">
-            <div className="max-w-4xl mx-auto px-6">
+        <section id="faq" className="py-24 bg-off-white">
+            <div className="max-w-3xl mx-auto px-6">
 
-                <div className="text-center mb-16">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <h2 className="font-serif text-4xl md:text-5xl text-pearl mb-4">
-                            Frequently Asked <span className="text-gold italic">Questions</span>
-                        </h2>
-                        <p className="font-sans text-pearl/50 text-lg font-light">
-                            Clarity and transparency on your sovereign real estate journey.
-                        </p>
-                    </motion.div>
+                <div className="text-center mb-12">
+                    <div className="flex items-center justify-center gap-3 mb-4">
+                        <div className="h-[2px] w-10 bg-gold" />
+                        <span className="text-gold tracking-widest uppercase text-xs font-semibold">FAQ</span>
+                        <div className="h-[2px] w-10 bg-gold" />
+                    </div>
+                    <h2 className="font-serif text-3xl md:text-5xl text-navy mb-3">
+                        Frequently Asked Questions
+                    </h2>
+                    <p className="text-medium-gray text-base font-light">
+                        Answers to common questions about our services and investment opportunities.
+                    </p>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3">
                     {faqs.map((faq, index) => (
-                        <motion.div
+                        <div
                             key={index}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className={`border rounded-2xl overflow-hidden transition-all duration-300 ${openIndex === index ? "bg-[#0A0A0A] border-gold/30" : "bg-transparent border-pearl/10 hover:border-pearl/30"
+                            className={`border rounded-xl overflow-hidden transition-all duration-300 ${openIndex === index ? "bg-white border-navy/20 shadow-sm" : "bg-white border-border hover:border-navy/15"
                                 }`}
                         >
                             <button
                                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                                className="w-full text-left px-8 py-6 flex justify-between items-center group"
+                                className="w-full text-left px-7 py-5 flex justify-between items-center group"
                             >
-                                <span className={`font-sans text-lg font-medium transition-colors ${openIndex === index ? "text-gold" : "text-pearl group-hover:text-pearl/80"}`}>
+                                <span className={`font-sans text-base font-medium transition-colors ${openIndex === index ? "text-navy" : "text-navy/70 group-hover:text-navy"}`}>
                                     {faq.question}
                                 </span>
                                 <ChevronDown
-                                    className={`w-5 h-5 transition-transform duration-300 ${openIndex === index ? "transform rotate-180 text-gold" : "text-pearl/40"
+                                    className={`w-5 h-5 shrink-0 ml-4 transition-transform duration-300 ${openIndex === index ? "transform rotate-180 text-gold" : "text-medium-gray"
                                         }`}
                                 />
                             </button>
 
                             <div
-                                className={`px-8 overflow-hidden transition-all duration-500 ease-in-out ${openIndex === index ? "max-h-96 pb-6 opacity-100" : "max-h-0 opacity-0"
+                                className={`px-7 overflow-hidden transition-all duration-500 ease-in-out ${openIndex === index ? "max-h-96 pb-6 opacity-100" : "max-h-0 opacity-0"
                                     }`}
                             >
-                                <p className="font-light text-pearl/60 leading-relaxed pt-2 border-t border-pearl/5">
+                                <p className="font-light text-medium-gray leading-relaxed text-sm pt-2 border-t border-border">
                                     {faq.answer}
                                 </p>
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
-
             </div>
         </section>
     );

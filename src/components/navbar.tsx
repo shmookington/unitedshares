@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -26,18 +26,15 @@ export default function Navbar() {
 
     return (
         <>
-            <motion.nav
-                initial={{ y: -100 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-700 ${scrolled
-                    ? "bg-obsidian/80 backdrop-blur-xl border-b border-pearl/5 shadow-2xl"
-                    : "bg-transparent"
+            <nav
+                className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${scrolled
+                    ? "bg-white shadow-md border-b border-border"
+                    : "bg-white/0"
                     }`}
             >
                 <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
                     {/* Logo */}
-                    <a href="/" className="flex items-center gap-3 group">
+                    <Link href="/" className="flex items-center gap-3">
                         <Image
                             src="/logo-crest.png"
                             alt="United Shares"
@@ -46,19 +43,20 @@ export default function Navbar() {
                             className="h-12 w-auto object-contain"
                             priority
                         />
-                    </a>
+                    </Link>
 
                     {/* Desktop Links */}
-                    <div className="hidden md:flex items-center gap-10">
+                    <div className="hidden md:flex items-center gap-8">
                         {navLinks.map((link) => (
-                            <a
+                            <Link
                                 key={link.label}
                                 href={link.href}
-                                className="text-pearl/50 hover:text-pearl text-xs tracking-[0.2em] uppercase font-medium transition-colors duration-300 relative group"
+                                className={`text-xs tracking-[0.15em] uppercase font-medium transition-colors duration-300 relative group ${scrolled ? "text-navy/60 hover:text-navy" : "text-white/70 hover:text-white"
+                                    }`}
                             >
                                 {link.label}
-                                <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-500" />
-                            </a>
+                                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gold group-hover:w-full transition-all duration-400" />
+                            </Link>
                         ))}
                     </div>
 
@@ -68,55 +66,47 @@ export default function Navbar() {
                             href="https://unitedshares.leaponline.com/online-education/florida/real-estate/sales-associate/pre-licensing/courses.html"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="hidden md:inline-flex px-5 py-2 border border-gold/60 text-gold text-xs tracking-[0.2em] uppercase font-medium hover:bg-gold hover:text-obsidian transition-all duration-300"
+                            className={`hidden md:inline-flex px-5 py-2.5 text-xs tracking-[0.15em] uppercase font-medium transition-all duration-300 rounded ${scrolled
+                                ? "bg-navy text-white hover:bg-navy-light"
+                                : "bg-white text-navy hover:bg-white/90"
+                                }`}
                         >
                             Real Estate School
                         </a>
                         <button
                             onClick={() => setMobileOpen(!mobileOpen)}
-                            className="md:hidden text-pearl p-2"
+                            className={`md:hidden p-2 ${scrolled ? "text-navy" : "text-white"}`}
                         >
                             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                         </button>
                     </div>
                 </div>
-            </motion.nav>
+            </nav>
 
             {/* Mobile Menu Overlay */}
-            <AnimatePresence>
-                {mobileOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.3 }}
-                        className="fixed inset-0 z-[99] bg-obsidian/95 backdrop-blur-xl pt-24 px-8 flex flex-col gap-8"
-                    >
-                        {navLinks.map((link, i) => (
-                            <motion.a
-                                key={link.label}
-                                href={link.href}
-                                onClick={() => setMobileOpen(false)}
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: i * 0.08 }}
-                                className="font-serif text-3xl text-pearl/80 hover:text-gold transition-colors border-b border-pearl/5 pb-4"
-                            >
-                                {link.label}
-                            </motion.a>
-                        ))}
-                        <a
-                            href="https://unitedshares.leaponline.com/online-education/florida/real-estate/sales-associate/pre-licensing/courses.html"
-                            target="_blank"
-                            rel="noopener noreferrer"
+            {mobileOpen && (
+                <div className="fixed inset-0 z-[99] bg-white pt-24 px-8 flex flex-col gap-6">
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.label}
+                            href={link.href}
                             onClick={() => setMobileOpen(false)}
-                            className="mt-4 px-6 py-4 bg-gold text-obsidian font-sans font-medium text-center tracking-widest uppercase text-sm"
+                            className="text-2xl text-navy/80 hover:text-gold transition-colors border-b border-border pb-4 font-medium"
                         >
-                            Real Estate School
-                        </a>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                            {link.label}
+                        </Link>
+                    ))}
+                    <a
+                        href="https://unitedshares.leaponline.com/online-education/florida/real-estate/sales-associate/pre-licensing/courses.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMobileOpen(false)}
+                        className="mt-4 px-6 py-4 bg-navy text-white font-medium text-center tracking-widest uppercase text-sm rounded"
+                    >
+                        Real Estate School
+                    </a>
+                </div>
+            )}
         </>
     );
 }

@@ -13,8 +13,8 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "United Shares | Luxury Real Estate",
-  description: "Exclusive wealth and immersive luxury real estate.",
+  title: "United Shares | Real Estate & Investments",
+  description: "International real estate investment, development, and brokerage. Trusted since 1998.",
 };
 
 export default function RootLayout({
@@ -23,9 +23,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${playfairDisplay.variable} antialiased bg-obsidian text-pearl font-sans selection:bg-gold selection:text-obsidian`}
+        className={`${inter.variable} ${playfairDisplay.variable} antialiased bg-white text-navy font-sans`}
       >
         {children}
       </body>

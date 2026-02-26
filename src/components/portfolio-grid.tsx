@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Building, MapPin, ArrowRight } from "lucide-react";
 import Image from "next/image";
 
@@ -24,76 +23,79 @@ const properties = [
 
 export default function PortfolioGrid() {
     return (
-        <section id="portfolio" className="py-32 bg-[#080808] relative overflow-hidden">
-
-            {/* Background Ambience */}
-            <div className="absolute top-0 right-0 w-[50vw] h-[50vh] bg-burgundy/5 blur-[150px] rounded-full pointer-events-none" />
-
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <section id="portfolio" className="py-24 bg-off-white">
+            <div className="max-w-7xl mx-auto px-6">
 
                 {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.8 }}
-                    className="mb-20 md:w-2/3"
-                >
-                    <div className="flex items-center gap-4 mb-6">
-                        <div className="h-[1px] w-12 bg-gold" />
-                        <span className="text-gold tracking-widest uppercase text-sm font-medium">Our Developments</span>
+                <div className="mb-16 md:flex md:items-end md:justify-between">
+                    <div className="md:max-w-xl">
+                        <div className="flex items-center gap-3 mb-4">
+                            <div className="h-[2px] w-10 bg-gold" />
+                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Our Developments</span>
+                        </div>
+                        <h2 className="font-serif text-3xl md:text-5xl text-navy mb-4">
+                            Exclusive Portfolio
+                        </h2>
+                        <p className="text-medium-gray text-base font-light leading-relaxed">
+                            Discover exciting development opportunities with United Shares, where your investments flourish in the growing landscape of luxury real estate.
+                        </p>
                     </div>
-                    <h2 className="font-serif text-4xl md:text-6xl text-pearl mb-6">
-                        Exclusive <span className="text-pearl/60 italic">Portfolio</span>
-                    </h2>
-                    <p className="font-sans text-pearl/70 text-lg font-light max-w-2xl leading-relaxed">
-                        Unearth exciting development opportunities with United Shares, where your investments bloom and your success flourishes in the ever-growing landscape of luxury real estate.
-                    </p>
-                </motion.div>
+                    <a href="/investments" className="hidden md:inline-flex items-center gap-2 mt-6 md:mt-0 text-navy font-medium text-sm tracking-wider uppercase hover:text-gold transition-colors">
+                        View All <ArrowRight className="w-4 h-4" />
+                    </a>
+                </div>
 
                 {/* Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {properties.map((property, index) => (
-                        <motion.div
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {properties.map((property) => (
+                        <div
                             key={property.name}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-50px" }}
-                            transition={{ duration: 0.8, delay: index * 0.2 }}
-                            className="group relative cursor-pointer"
+                            className="group cursor-pointer bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500 border border-border"
                         >
-                            <div className="relative h-[600px] w-full overflow-hidden rounded-xl border border-pearl/5 bg-obsidian transition-transform duration-500 group-hover:-translate-y-2 group-hover:border-gold/30 group-hover:shadow-[0_20px_40px_-15px_rgba(212,175,55,0.1)]">
-
-                                {/* Image */}
-                                <div className="absolute inset-0 z-0">
-                                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent z-10" />
-                                    <Image
-                                        src={property.image}
-                                        alt={property.name}
-                                        fill
-                                        className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-60 group-hover:opacity-100"
-                                    />
-                                </div>
-
-                                {/* Content */}
-                                <div className="absolute inset-0 z-20 flex flex-col justify-end p-8">
-                                    <div className="flex items-center gap-2 mb-3 text-gold/80">
-                                        <MapPin className="w-4 h-4" />
-                                        <span className="text-xs uppercase tracking-widest font-light">{property.location}</span>
-                                    </div>
-                                    <h3 className="font-serif text-3xl text-pearl mb-4">{property.name}</h3>
-                                    <div className="overflow-hidden">
-                                        <div className="flex items-center text-pearl/60 font-sans text-sm tracking-widest uppercase transition-transform duration-300 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
-                                            View Development <ArrowRight className="w-4 h-4 ml-2 text-gold" />
-                                        </div>
-                                    </div>
-                                </div>
-
+                            {/* Image */}
+                            <div className="relative h-72 w-full overflow-hidden">
+                                <Image
+                                    src={property.image}
+                                    alt={property.name}
+                                    fill
+                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                />
                             </div>
-                        </motion.div>
+
+                            {/* Content */}
+                            <div className="p-6">
+                                <div className="flex items-center gap-2 mb-2 text-medium-gray">
+                                    <MapPin className="w-4 h-4 text-gold" />
+                                    <span className="text-xs uppercase tracking-widest font-medium">{property.location}</span>
+                                </div>
+                                <h3 className="font-serif text-2xl text-navy mb-3">{property.name}</h3>
+                                <div className="flex items-center text-gold font-medium text-sm tracking-wider uppercase group-hover:translate-x-1 transition-transform duration-300">
+                                    View Development <ArrowRight className="w-4 h-4 ml-2" />
+                                </div>
+                            </div>
+                        </div>
                     ))}
                 </div>
 
+                {/* Luxury interior feature image */}
+                <div className="mt-16 relative rounded-xl overflow-hidden h-80 md:h-96">
+                    <Image
+                        src="/assets/luxury-interior.png"
+                        alt="Luxury penthouse interior with ocean views"
+                        fill
+                        className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/40 to-transparent" />
+                    <div className="absolute inset-0 flex items-center p-10 md:p-16">
+                        <div className="max-w-md">
+                            <h3 className="font-serif text-3xl md:text-4xl text-white mb-3">Experience Luxury Living</h3>
+                            <p className="text-white/80 font-light mb-6">Premium residences designed for those who demand the finest in craftsmanship, location, and lifestyle.</p>
+                            <a href="/contact" className="inline-flex px-6 py-3 bg-gold text-white text-sm font-medium tracking-wider uppercase rounded hover:bg-gold-light transition-colors">
+                                Schedule a Tour
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     );

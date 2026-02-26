@@ -1,8 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Mail } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import Navbar from "@/components/navbar";
 import FooterSection from "@/components/footer-section";
@@ -86,7 +84,7 @@ const faqs = [
     },
     {
         q: "Are these investments liquid? When will I get my investment back?",
-        a: "Private real estate investments of the type you find on United Shares are not traded on a public market and as a result, your shares in these investments cannot be easily traded or sold. Each investment has a unique projected \"hold period\". The hold period is the expected time investors will be involved with the investment until it is re-sold. This expected hold period will be made available to investors through the Investment Overview Page and currently ranges from less than 6 months to greater than 5 years.",
+        a: 'Private real estate investments of the type you find on United Shares are not traded on a public market and as a result, your shares in these investments cannot be easily traded or sold. Each investment has a unique projected "hold period". The hold period is the expected time investors will be involved with the investment until it is re-sold. This expected hold period will be made available to investors through the Investment Overview Page and currently ranges from less than 6 months to greater than 5 years.',
     },
 ];
 
@@ -94,90 +92,69 @@ function FAQItem({ faq, index }: { faq: { q: string; a: string }; index: number 
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: index * 0.03 }}
-        >
+        <div>
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-full text-left group"
             >
                 <div className={`flex items-center justify-between gap-6 px-6 py-5 rounded-xl border transition-all duration-300 ${isOpen
-                    ? "bg-[#0A0A0A] border-gold/20"
-                    : "bg-transparent border-pearl/8 hover:border-pearl/15 hover:bg-pearl/3"
+                    ? "bg-white border-navy/15 shadow-sm"
+                    : "bg-white border-border hover:border-navy/15 hover:shadow-sm"
                     }`}>
                     <div className="flex items-center gap-4 flex-1 min-w-0">
-                        <span className="text-gold/40 text-xs font-mono flex-shrink-0">
+                        <span className="text-gold/50 text-xs font-mono flex-shrink-0">
                             {String(index + 1).padStart(2, "0")}
                         </span>
-                        <h3 className={`font-sans text-sm md:text-base font-light transition-colors duration-300 ${isOpen ? "text-gold" : "text-pearl/80 group-hover:text-pearl"
+                        <h3 className={`font-sans text-sm md:text-base font-medium transition-colors duration-300 ${isOpen ? "text-navy" : "text-navy/70 group-hover:text-navy"
                             }`}>
                             {faq.q}
                         </h3>
                     </div>
-                    <ChevronDown className={`w-4 h-4 flex-shrink-0 transition-all duration-300 ${isOpen ? "text-gold rotate-180" : "text-pearl/30"
+                    <ChevronDown className={`w-4 h-4 flex-shrink-0 transition-all duration-300 ${isOpen ? "text-gold rotate-180" : "text-medium-gray"
                         }`} />
                 </div>
             </button>
 
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                    >
-                        <div className="px-6 py-5 ml-10 border-l border-gold/20">
-                            <p className="text-pearl/50 font-light text-sm leading-relaxed">
-                                {faq.a}
-                            </p>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </motion.div>
+            <div
+                className={`overflow-hidden transition-all duration-500 ease-in-out ${isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                    }`}
+            >
+                <div className="px-6 py-5 ml-10 border-l-2 border-gold/20">
+                    <p className="text-medium-gray font-light text-sm leading-relaxed">
+                        {faq.a}
+                    </p>
+                </div>
+            </div>
+        </div>
     );
 }
 
 export default function FAQPage() {
     return (
-        <main className="min-h-screen bg-obsidian text-pearl font-sans selection:bg-gold selection:text-obsidian">
+        <main className="min-h-screen bg-white text-navy font-sans">
             <Navbar />
 
             {/* Hero */}
-            <section className="relative pt-32 pb-16 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-obsidian via-[#0A0A0A] to-obsidian" />
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[50vw] h-[40vh] bg-gold/3 blur-[200px] rounded-full pointer-events-none" />
+            <section className="relative pt-32 pb-16 bg-off-white">
+                <div className="max-w-7xl mx-auto px-6 text-center">
+                    <div className="flex items-center justify-center gap-3 mb-6">
+                        <div className="h-[2px] w-10 bg-gold" />
+                        <span className="text-gold tracking-[0.2em] uppercase text-xs font-semibold">FAQ</span>
+                        <div className="h-[2px] w-10 bg-gold" />
+                    </div>
 
-                <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <div className="flex items-center justify-center gap-4 mb-6">
-                            <div className="h-[1px] w-12 bg-gold" />
-                            <span className="text-gold tracking-[0.3em] uppercase text-xs font-medium">FAQ</span>
-                            <div className="h-[1px] w-12 bg-gold" />
-                        </div>
+                    <h1 className="font-serif text-4xl md:text-6xl text-navy leading-[1.1] mb-6">
+                        Most Popular <span className="text-gold">Questions</span>
+                    </h1>
 
-                        <h1 className="font-serif text-5xl md:text-7xl text-pearl leading-[1.1] mb-6">
-                            Most Popular <span className="text-gold italic">Questions</span>
-                        </h1>
-
-                        <p className="text-pearl/50 text-lg font-light max-w-xl mx-auto">
-                            Learn everything there is to know about United Shares and our investment opportunities.
-                        </p>
-                    </motion.div>
+                    <p className="text-medium-gray text-lg font-light max-w-xl mx-auto">
+                        Learn everything there is to know about United Shares and our investment opportunities.
+                    </p>
                 </div>
             </section>
 
             {/* FAQ List */}
-            <section className="py-20 border-t border-pearl/5">
+            <section className="py-20 bg-off-white">
                 <div className="max-w-3xl mx-auto px-6">
                     <div className="space-y-3">
                         {faqs.map((faq, index) => (
@@ -188,31 +165,21 @@ export default function FAQPage() {
             </section>
 
             {/* CTA */}
-            <section className="py-20 border-t border-pearl/5 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-obsidian via-[#080808] to-obsidian" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30vw] h-[30vh] bg-gold/3 blur-[120px] rounded-full pointer-events-none" />
-
-                <div className="max-w-2xl mx-auto px-6 text-center relative z-10">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
+            <section className="py-20 bg-navy">
+                <div className="max-w-2xl mx-auto px-6 text-center">
+                    <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">
+                        Have any <span className="text-gold-light">inquiry?</span>
+                    </h2>
+                    <p className="text-white/60 font-light mb-8">
+                        Can&apos;t find the answer you&apos;re looking for? Reach out to our team.
+                    </p>
+                    <a
+                        href="mailto:info@unitedshares.com"
+                        className="inline-flex items-center gap-3 bg-gold text-white px-10 py-4 rounded-lg text-sm font-medium tracking-wider uppercase hover:bg-gold-light transition-all duration-300"
                     >
-                        <h2 className="font-serif text-3xl md:text-4xl text-pearl mb-4">
-                            Have any <span className="text-gold italic">inquiry?</span>
-                        </h2>
-                        <p className="text-pearl/50 font-light mb-8">
-                            Can&apos;t find the answer you&apos;re looking for? Reach out to our team.
-                        </p>
-                        <a
-                            href="mailto:info@unitedshares.com"
-                            className="inline-flex items-center gap-3 bg-gold text-obsidian px-10 py-4 rounded-full text-sm font-medium tracking-wider uppercase hover:bg-gold/90 transition-all duration-300"
-                        >
-                            <Mail className="w-4 h-4" />
-                            Contact Us
-                        </a>
-                    </motion.div>
+                        <Mail className="w-4 h-4" />
+                        Contact Us
+                    </a>
                 </div>
             </section>
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 const directors = [
@@ -41,42 +40,32 @@ const advisors = [
 
 export default function TeamGrid() {
     return (
-        <section className="py-32 bg-[#030303] relative border-t border-pearl/5 overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <section className="py-24 bg-navy">
+            <div className="max-w-7xl mx-auto px-6">
 
                 {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="text-center mb-20"
-                >
-                    <div className="flex items-center justify-center gap-4 mb-6">
-                        <div className="h-[1px] w-12 bg-burgundy" />
-                        <span className="text-burgundy tracking-widest uppercase text-sm font-medium">The Family</span>
-                        <div className="h-[1px] w-12 bg-burgundy" />
+                <div className="text-center mb-16">
+                    <div className="flex items-center justify-center gap-3 mb-4">
+                        <div className="h-[2px] w-10 bg-gold" />
+                        <span className="text-gold tracking-widest uppercase text-xs font-semibold">The Team</span>
+                        <div className="h-[2px] w-10 bg-gold" />
                     </div>
-                    <h2 className="font-serif text-4xl md:text-5xl text-pearl mb-4">
-                        Our <span className="text-pearl/60 italic">Team</span>
+                    <h2 className="font-serif text-3xl md:text-5xl text-white mb-4">
+                        Our Team
                     </h2>
-                    <p className="font-sans text-pearl/40 text-lg font-light max-w-xl mx-auto">
-                        A world-class team of professionals dedicated to your sovereign real estate journey.
+                    <p className="text-white/50 text-base font-light max-w-xl mx-auto">
+                        A world-class team of professionals dedicated to your real estate success.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* Directors Grid */}
                 <div className="mb-16">
-                    <h3 className="text-gold tracking-widest uppercase text-xs font-medium mb-8 text-center">Directors & Vice Presidents</h3>
+                    <h3 className="text-gold tracking-widest uppercase text-xs font-semibold mb-8 text-center">Directors & Vice Presidents</h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                        {directors.map((member, index) => (
-                            <motion.div
+                        {directors.map((member) => (
+                            <div
                                 key={member.name}
-                                initial={{ opacity: 0, y: 15 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.4, delay: index * 0.05 }}
-                                className="bg-obsidian border border-pearl/8 rounded-xl overflow-hidden hover:border-gold/20 transition-all duration-300 group text-center"
+                                className="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:bg-white/10 transition-all duration-300 group text-center"
                             >
                                 {/* Headshot */}
                                 <div className="relative w-full aspect-square overflow-hidden">
@@ -87,29 +76,24 @@ export default function TeamGrid() {
                                         className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent" />
                                 </div>
                                 <div className="p-4">
-                                    <h4 className="font-sans text-sm font-medium text-pearl mb-1">{member.name}</h4>
-                                    <p className="text-pearl/40 text-xs font-light">{member.role}</p>
+                                    <h4 className="font-sans text-sm font-medium text-white mb-1">{member.name}</h4>
+                                    <p className="text-white/40 text-xs font-light">{member.role}</p>
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 </div>
 
                 {/* Advisors Grid */}
                 <div>
-                    <h3 className="text-pearl/30 tracking-widest uppercase text-xs font-medium mb-8 text-center">Property Advisors</h3>
+                    <h3 className="text-white/40 tracking-widest uppercase text-xs font-medium mb-8 text-center">Property Advisors</h3>
                     <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-3">
-                        {advisors.map((member, index) => (
-                            <motion.div
+                        {advisors.map((member) => (
+                            <div
                                 key={member.name}
-                                initial={{ opacity: 0 }}
-                                whileInView={{ opacity: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.3, delay: index * 0.03 }}
-                                className="bg-obsidian/50 border border-pearl/5 rounded-lg overflow-hidden hover:border-pearl/15 transition-all duration-300 text-center group"
+                                className="bg-white/5 border border-white/8 rounded-lg overflow-hidden hover:bg-white/10 transition-all duration-300 text-center group"
                             >
                                 {/* Headshot */}
                                 <div className="relative w-full aspect-square overflow-hidden">
@@ -120,13 +104,12 @@ export default function TeamGrid() {
                                         className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                                         sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 20vw"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-transparent" />
                                 </div>
                                 <div className="p-3">
-                                    <h4 className="font-sans text-xs font-medium text-pearl/70 mb-0.5">{member.name}</h4>
-                                    <p className="text-pearl/30 text-[10px] font-light">{member.role}</p>
+                                    <h4 className="font-sans text-xs font-medium text-white/80 mb-0.5">{member.name}</h4>
+                                    <p className="text-white/30 text-[10px] font-light">{member.role}</p>
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 </div>
