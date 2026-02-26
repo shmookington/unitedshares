@@ -1,88 +1,55 @@
 "use client";
 
-import { Target, BarChart3, Banknote, Compass, HardHat, TrendingUp } from "lucide-react";
+import { FadeIn, SlideIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
 
-const stages = [
-    {
-        icon: Target,
-        label: "01",
-        title: "Deal Sourcing & Market Intelligence",
-        desc: "Our expert scouting team identifies high-potential locations and lucrative investment opportunities through data-driven market research and strategic partnerships.",
-    },
-    {
-        icon: BarChart3,
-        label: "02",
-        title: "Feasibility Studies & Risk Analysis",
-        desc: "Specialists conduct in-depth feasibility assessments, financial modeling, and risk evaluations, ensuring only the most profitable and viable projects move forward.",
-    },
-    {
-        icon: Banknote,
-        label: "03",
-        title: "Capital Syndication & Funding",
-        desc: "Through our capital division, we structure and syndicate investment funds, leveraging institutional partnerships, private equity, and strategic capital solutions.",
-    },
-    {
-        icon: Compass,
-        label: "04",
-        title: "Development & Master Planning",
-        desc: "Our development company determines the highest and best use of the land, orchestrating engineering, architectural design, zoning approvals, and permitting.",
-    },
-    {
-        icon: HardHat,
-        label: "05",
-        title: "Construction & Project Execution",
-        desc: "With our dedicated construction arm, we maintain full control over project timelines, quality, and costs from groundbreaking to completion.",
-    },
-    {
-        icon: TrendingUp,
-        label: "06",
-        title: "Sales & Exit Strategies",
-        desc: "Our brokerage division leverages global investor networks, strategic marketing, and sales expertise to maximize property value and optimize exit strategies.",
-    },
+const steps = [
+    { num: "01", title: "Deal Sourcing & Market Intelligence", desc: "Identifying high-potential opportunities through proprietary analytics and global market networks." },
+    { num: "02", title: "Feasibility Studies & Risk Analysis", desc: "Rigorous due diligence, financial modeling, and risk assessment for every investment opportunity." },
+    { num: "03", title: "Capital Syndication & Funding", desc: "Structuring capital stacks and syndicating investment opportunities for accredited investors." },
+    { num: "04", title: "Development & Master Planning", desc: "Comprehensive master planning, architectural design, and entitlement management." },
+    { num: "05", title: "Construction & Project Execution", desc: "Hands-on project management ensuring quality, timeline, and budget compliance." },
+    { num: "06", title: "Sales & Exit Strategies", desc: "Strategic marketing, sales execution, and optimized exit strategies for maximum investor returns." },
 ];
 
 export default function VerticalIntegration() {
     return (
-        <section className="py-24 bg-navy relative overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <section className="relative py-24 bg-navy overflow-hidden">
+            {/* Subtle animated background pattern */}
+            <div className="absolute inset-0 opacity-5">
+                <div className="absolute w-96 h-96 -top-20 -left-20 bg-gold rounded-full blur-3xl animate-pulse" />
+                <div className="absolute w-80 h-80 -bottom-20 -right-20 bg-gold rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+            </div>
 
-                {/* Header */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-                    <div>
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="h-[2px] w-10 bg-gold" />
-                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">End-to-End</span>
+            <div className="relative max-w-7xl mx-auto px-6">
+                <div className="text-center mb-16">
+                    <FadeIn>
+                        <div className="flex items-center justify-center gap-3 mb-4">
+                            <AnimatedDivider className="h-[2px] w-10 bg-gold" />
+                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Our Edge</span>
+                            <AnimatedDivider className="h-[2px] w-10 bg-gold" />
                         </div>
-                        <h2 className="font-serif text-3xl md:text-5xl text-white leading-tight">
-                            Vertically Integrated<br />
-                            <span className="text-gold-light">Real Estate Platform</span>
-                        </h2>
-                    </div>
-                    <div className="flex items-end">
-                        <p className="text-white/60 font-light leading-relaxed text-base">
-                            We have built a fully vertically integrated real estate investment and development platform, ensuring complete control over every stage of the investment lifecycle. This end-to-end integration enables us to maximize efficiency, mitigate risk, and optimize returns for our investors.
+                    </FadeIn>
+                    <TextReveal text="Vertically Integrated Real Estate Powerhouse" className="font-serif text-3xl md:text-5xl text-white mb-4 justify-center" tag="h2" />
+                    <FadeIn delay={0.3}>
+                        <p className="text-white/60 font-light max-w-2xl mx-auto">
+                            From deal sourcing to exit strategy — we control every phase of the investment lifecycle, hands-on.
                         </p>
-                    </div>
+                    </FadeIn>
                 </div>
 
-                {/* Pipeline Steps */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {stages.map((stage) => (
-                        <div
-                            key={stage.title}
-                            className="relative group bg-white/5 border border-white/10 rounded-xl p-8 hover:bg-white/10 transition-all duration-400"
-                        >
-                            {/* Step Number */}
-                            <span className="absolute top-6 right-6 font-serif text-4xl text-white/5 group-hover:text-gold/15 transition-colors duration-400">
-                                {stage.label}
-                            </span>
-
-                            <stage.icon className="w-7 h-7 text-gold mb-6" />
-                            <h3 className="font-sans text-lg font-semibold text-white mb-3">{stage.title}</h3>
-                            <p className="font-sans text-sm text-white/50 font-light leading-relaxed">{stage.desc}</p>
-                        </div>
+                <StaggerContainer staggerDelay={0.12} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {steps.map((step) => (
+                        <StaggerItem key={step.num}>
+                            <div className="group bg-white/5 border border-white/10 rounded-xl p-8 hover:bg-white/10 hover:border-gold/30 hover:-translate-y-2 transition-all duration-500 backdrop-blur-sm h-full">
+                                <div className="text-gold font-serif text-4xl font-medium mb-4 opacity-30 group-hover:opacity-100 transition-opacity duration-500">
+                                    {step.num}
+                                </div>
+                                <h3 className="font-serif text-lg text-white mb-3">{step.title}</h3>
+                                <p className="text-white/50 font-light text-sm leading-relaxed">{step.desc}</p>
+                            </div>
+                        </StaggerItem>
                     ))}
-                </div>
+                </StaggerContainer>
             </div>
         </section>
     );

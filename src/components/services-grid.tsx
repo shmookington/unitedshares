@@ -1,58 +1,51 @@
 "use client";
 
-import { Key, LineChart, Home, Briefcase, Building2, ShieldCheck } from "lucide-react";
+import { Briefcase, Building2, GraduationCap, BarChart3, Home, Wrench } from "lucide-react";
+import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
 
 const services = [
-    { name: "Buy", icon: Home, desc: "Acquire premium properties tailored to your lifestyle and investment goals." },
-    { name: "Sell", icon: Key, desc: "Strategic, targeted sales of luxury real estate with maximum return." },
-    { name: "Develop", icon: Building2, desc: "Transform visionary concepts into landmark developments." },
-    { name: "Invest", icon: LineChart, desc: "Strategic placements yielding high-tier financial returns." },
-    { name: "Rent", icon: Briefcase, desc: "Exclusive leasing for short-term and long-term residencies." },
-    { name: "Manage", icon: ShieldCheck, desc: "Comprehensive asset management ensuring preservation and growth." },
+    { icon: Briefcase, title: "Real Estate Brokerage", desc: "Full-service residential and commercial brokerage across Florida and international markets." },
+    { icon: Building2, title: "Development", desc: "End-to-end development from land acquisition through construction to delivery." },
+    { icon: BarChart3, title: "Investment Advisory", desc: "Strategic investment counsel for accredited investors seeking high-yield real estate opportunities." },
+    { icon: Home, title: "Property Management", desc: "Comprehensive management services ensuring maximum asset performance and tenant satisfaction." },
+    { icon: GraduationCap, title: "Real Estate School", desc: "Licensed pre-licensing courses for aspiring Florida real estate professionals." },
+    { icon: Wrench, title: "Consulting", desc: "Expert consulting for feasibility studies, market analysis, and project management." },
 ];
 
 export default function ServicesGrid() {
     return (
-        <section id="brokerage" className="py-24 bg-white">
+        <section className="py-24 bg-white">
             <div className="max-w-7xl mx-auto px-6">
 
-                {/* Header */}
-                <div className="flex flex-col md:flex-row gap-12 justify-between items-start mb-16">
-                    <div className="md:w-1/2">
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="h-[2px] w-10 bg-gold" />
-                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Our Services</span>
+                <div className="text-center mb-16">
+                    <FadeIn>
+                        <div className="flex items-center justify-center gap-3 mb-4">
+                            <AnimatedDivider className="h-[2px] w-10 bg-gold" />
+                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">What We Do</span>
+                            <AnimatedDivider className="h-[2px] w-10 bg-gold" />
                         </div>
-                        <h2 className="font-serif text-3xl md:text-5xl text-navy leading-tight">
-                            Helping you with all of your real estate needs <span className="text-gold">since 1998</span>.
-                        </h2>
-                    </div>
-                    <div className="md:w-1/2 flex items-end">
-                        <p className="text-medium-gray text-base font-light leading-relaxed">
-                            Our commitment to excellence and expertise ensures your real estate needs are met with precision and care. Whether expanding your portfolio or seeking an exclusive residence, we deliver outstanding service.
+                    </FadeIn>
+                    <TextReveal text="Our Core Services" className="font-serif text-3xl md:text-5xl text-navy mb-4 justify-center" tag="h2" />
+                    <FadeIn delay={0.3}>
+                        <p className="text-medium-gray font-light max-w-2xl mx-auto">
+                            Vertically integrated — we handle every aspect of real estate, from sourcing to exit strategy.
                         </p>
-                    </div>
+                    </FadeIn>
                 </div>
 
-                {/* Services Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <StaggerContainer staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {services.map((service) => (
-                        <div
-                            key={service.name}
-                            className="bg-off-white border border-border rounded-xl p-8 group hover:bg-navy hover:border-navy transition-all duration-500 cursor-pointer"
-                        >
-                            <service.icon className="w-8 h-8 text-gold mb-6" />
-
-                            <h3 className="font-sans text-xl text-navy font-semibold tracking-wide uppercase mb-3 group-hover:text-white transition-colors duration-500">
-                                {service.name}
-                            </h3>
-
-                            <p className="text-medium-gray font-light leading-relaxed group-hover:text-white/70 transition-colors duration-500">
-                                {service.desc}
-                            </p>
-                        </div>
+                        <StaggerItem key={service.title}>
+                            <div className="group bg-off-white border border-border rounded-xl p-8 hover:bg-navy hover:border-navy hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 h-full">
+                                <div className="w-14 h-14 rounded-xl bg-gold/10 group-hover:bg-gold/20 flex items-center justify-center mb-6 transition-colors duration-500">
+                                    <service.icon className="w-6 h-6 text-gold" />
+                                </div>
+                                <h3 className="font-serif text-xl text-navy group-hover:text-white mb-3 transition-colors duration-500">{service.title}</h3>
+                                <p className="text-medium-gray group-hover:text-white/70 font-light text-sm leading-relaxed transition-colors duration-500">{service.desc}</p>
+                            </div>
+                        </StaggerItem>
                     ))}
-                </div>
+                </StaggerContainer>
             </div>
         </section>
     );

@@ -1,82 +1,67 @@
 "use client";
 
-import { ArrowUpRight, Award, GraduationCap, Users } from "lucide-react";
+import { ArrowRight, Users, Building } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { FadeIn, SlideIn, TextReveal, AnimatedDivider } from "./animations";
 
 export default function LegacySection() {
     return (
-        <section id="legacy" className="py-24 bg-white">
-            <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <section className="py-24 bg-white">
+            <div className="max-w-7xl mx-auto px-6">
 
-                {/* Left: Mission / About */}
-                <div>
-                    <div className="flex items-center gap-3 mb-4">
-                        <div className="h-[2px] w-10 bg-gold" />
-                        <span className="text-gold tracking-widest uppercase text-xs font-semibold">Mission Statement</span>
-                    </div>
-                    <h2 className="font-serif text-3xl md:text-5xl text-navy mb-8 leading-tight">
-                        A creative, innovative, and<br />
-                        <span className="text-gold">people-oriented</span> organization.
-                    </h2>
-                    <div className="text-medium-gray font-light leading-relaxed space-y-5 text-base">
-                        <p>
-                            Our mission is to redefine real estate investment through innovation, strategic foresight, and operational excellence. We harness cutting-edge financial strategies to unlock high-growth opportunities in residential and commercial real estate.
-                        </p>
-                        <p>
-                            With a team of elite professionals dedicated to top-tier service and groundbreaking solutions, we cultivate a dynamic, results-driven, and people-centric environment that empowers investors, partners, and stakeholders alike.
-                        </p>
-                    </div>
+                {/* Two column layout */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+                    <SlideIn direction="left">
+                        <div>
+                            <div className="flex items-center gap-3 mb-4">
+                                <AnimatedDivider className="h-[2px] w-10 bg-gold" />
+                                <span className="text-gold tracking-widest uppercase text-xs font-semibold">Our Mission</span>
+                            </div>
+                            <TextReveal text="A creative, innovative, and people-oriented organization." className="font-serif text-3xl md:text-4xl text-navy mb-6" tag="h2" />
+                            <FadeIn delay={0.3}>
+                                <p className="text-medium-gray font-light leading-relaxed mb-8">
+                                    Helping you with all of your real estate needs since 2014. Our commitment to excellence and
+                                    expertise ensures your real estate needs are met with precision and care. Whether you are expanding
+                                    your portfolio or seeking an exclusive residence, we deliver outstanding service.
+                                </p>
+                            </FadeIn>
+                        </div>
+                    </SlideIn>
 
-                    <Link href="/about" className="mt-8 inline-flex items-center gap-2 text-navy uppercase tracking-widest text-sm font-semibold group hover:text-gold transition-colors duration-300">
-                        Discover More <ArrowUpRight className="w-4 h-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
-                    </Link>
+                    <SlideIn direction="right">
+                        <div className="grid grid-cols-2 gap-4">
+                            <Link href="/careers" className="group bg-off-white border border-border rounded-xl p-8 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 text-center">
+                                <Users className="w-8 h-8 text-gold mx-auto mb-3" />
+                                <h3 className="font-serif text-lg text-navy mb-1 group-hover:text-gold transition-colors">Be Our Agent</h3>
+                                <p className="text-medium-gray text-xs font-light">Join our growing team</p>
+                                <ArrowRight className="w-4 h-4 text-border mx-auto mt-4 group-hover:text-gold group-hover:translate-x-1 transition-all" />
+                            </Link>
+                            <Link href="/brokerage" className="group bg-off-white border border-border rounded-xl p-8 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 text-center">
+                                <Building className="w-8 h-8 text-gold mx-auto mb-3" />
+                                <h3 className="font-serif text-lg text-navy mb-1 group-hover:text-gold transition-colors">Brokerage</h3>
+                                <p className="text-medium-gray text-xs font-light">Explore our services</p>
+                                <ArrowRight className="w-4 h-4 text-border mx-auto mt-4 group-hover:text-gold group-hover:translate-x-1 transition-all" />
+                            </Link>
+                        </div>
+                    </SlideIn>
                 </div>
 
-                {/* Right: CTA Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {/* Card 1 */}
-                    <Link href="/careers" className="bg-off-white border border-border rounded-xl p-8 hover:shadow-lg hover:border-navy/20 transition-all duration-300 cursor-pointer group">
-                        <Users className="w-8 h-8 text-gold mb-6" />
-                        <h3 className="font-sans text-lg font-semibold tracking-wide mb-2 text-navy">Be Our Agent</h3>
-                        <p className="text-sm text-medium-gray font-light mb-6">Join a team of elite professionals and elevate your career.</p>
-                        <ArrowUpRight className="w-5 h-5 text-border group-hover:text-gold transition-colors" />
-                    </Link>
-
-                    {/* Card 2 */}
-                    <Link href="/brokerage" className="bg-off-white border border-border rounded-xl p-8 hover:shadow-lg hover:border-navy/20 transition-all duration-300 cursor-pointer group">
-                        <Award className="w-8 h-8 text-gold mb-6" />
-                        <h3 className="font-sans text-lg font-semibold tracking-wide mb-2 text-navy">Brokerage</h3>
-                        <p className="text-sm text-medium-gray font-light mb-6">Outstanding service and unparalleled market expertise.</p>
-                        <ArrowUpRight className="w-5 h-5 text-border group-hover:text-gold transition-colors" />
-                    </Link>
-
-                    {/* Card 3 (Spans 2 columns) */}
-                    <a href="https://unitedshares.leaponline.com/online-education/florida/real-estate/sales-associate/pre-licensing/courses.html" target="_blank" rel="noopener noreferrer" className="sm:col-span-2 bg-navy rounded-xl p-8 hover:bg-navy-light transition-all duration-300 cursor-pointer group relative overflow-hidden">
-                        <GraduationCap className="w-8 h-8 text-gold mb-6 relative z-10" />
-                        <h3 className="font-sans text-lg font-semibold tracking-wide mb-2 text-white relative z-10">Real Estate School</h3>
-                        <p className="text-sm text-white/60 font-light mb-6 max-w-sm relative z-10">Master the industry with our dedicated online education and pre-licensing courses.</p>
-                        <ArrowUpRight className="w-5 h-5 text-white/30 group-hover:text-gold transition-colors relative z-10" />
-                    </a>
-                </div>
-
-            </div>
-
-            {/* Full-width luxury aerial image */}
-            <div className="max-w-7xl mx-auto px-6 mt-20">
-                <div className="relative rounded-xl overflow-hidden h-72 md:h-96">
-                    <Image
-                        src="/assets/luxury-aerial.png"
-                        alt="Aerial view of luxury beachfront development"
-                        fill
-                        className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent" />
-                    <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12">
-                        <p className="text-white/70 text-xs tracking-widest uppercase mb-2">Global Presence</p>
-                        <h3 className="font-serif text-2xl md:text-3xl text-white">Developments Across 15+ Countries</h3>
+                {/* Full-width tropical image */}
+                <FadeIn>
+                    <div className="relative rounded-2xl overflow-hidden h-80 md:h-[500px]">
+                        <Image
+                            src="/assets/tropical-beach-villa.png"
+                            alt="Luxury tropical beachfront villa with infinity pool"
+                            fill
+                            className="object-cover hover:scale-105 transition-transform duration-1000"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 p-10 md:p-16">
+                            <TextReveal text="Experience Tropical Luxury Living" className="font-serif text-2xl md:text-4xl text-white" tag="h3" />
+                        </div>
                     </div>
-                </div>
+                </FadeIn>
             </div>
         </section>
     );
