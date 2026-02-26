@@ -16,13 +16,19 @@ const navLinks = [
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
-    const [mobileOpen, setMobileOpen] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 80);
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    // Lock body scroll when menu is open
+    useEffect(() => {
+        document.body.style.overflow = menuOpen ? "hidden" : "";
+        return () => { document.body.style.overflow = ""; };
+    }, [menuOpen]);
 
     return (
         <>
@@ -34,7 +40,7 @@ export default function Navbar() {
             >
                 <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
                     {/* Logo */}
-                    <Link href="/" className="flex items-center gap-3">
+                    <Link href="/" className="flex items-center gap-3 relative z-[110]">
                         <Image
                             src="/logo-crest.png"
                             alt="United Shares"
@@ -45,68 +51,59 @@ export default function Navbar() {
                         />
                     </Link>
 
-                    {/* Desktop Links */}
-                    <div className="hidden md:flex items-center gap-8">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.label}
-                                href={link.href}
-                                className={`text-xs tracking-[0.15em] uppercase font-medium transition-colors duration-300 relative group ${scrolled ? "text-navy/60 hover:text-navy" : "text-white/70 hover:text-white"
-                                    }`}
-                            >
-                                {link.label}
-                                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gold group-hover:w-full transition-all duration-400" />
-                            </Link>
-                        ))}
-                    </div>
-
-                    {/* CTA + Mobile Toggle */}
-                    <div className="flex items-center gap-4">
-                        <a
-                            href="https://unitedshares.leaponline.com/online-education/florida/real-estate/sales-associate/pre-licensing/courses.html"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`hidden md:inline-flex px-5 py-2.5 text-xs tracking-[0.15em] uppercase font-medium transition-all duration-300 rounded ${scrolled
-                                ? "bg-navy text-white hover:bg-navy-light"
-                                : "bg-white text-navy hover:bg-white/90"
-                                }`}
-                        >
-                            Real Estate School
-                        </a>
-                        <button
-                            onClick={() => setMobileOpen(!mobileOpen)}
-                            className={`md:hidden p-2 ${scrolled ? "text-navy" : "text-white"}`}
-                        >
-                            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                        </button>
-                    </div>
+                    {/* Hamburger Button — always visible */}
+                    <button
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        className={`relative z-[110] p-2 transition-colors duration-300 ${menuOpen
+                            ? "text-navy"
+                            : scrolled ? "text-navy" : "text-white"
+                            }`}
+                        aria-label={menuOpen ? "Close menu" : "Open menu"}
+                    >
+                        {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    </button>
                 </div>
             </nav>
 
-            {/* Mobile Menu Overlay */}
-            {mobileOpen && (
-                <div className="fixed inset-0 z-[99] bg-white pt-24 px-8 flex flex-col gap-6">
-                    {navLinks.map((link) => (
+            {/* Full-Screen Menu Overlay */}
+            <div
+                className={`fixed inset-0 z-[105] bg-white transition-all duration-500 ease-in-out flex flex-col ${menuOpen
+                    ? "opacity-100 pointer-events-auto"
+                    : "opacity-0 pointer-events-none"
+                    }`}
+            >
+                <div className="flex-1 flex flex-col justify-center items-center gap-2 px-8">
+                    {navLinks.map((link, index) => (
                         <Link
                             key={link.label}
                             href={link.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="text-2xl text-navy/80 hover:text-gold transition-colors border-b border-border pb-4 font-medium"
+                            onClick={() => setMenuOpen(false)}
+                            className="text-3xl md:text-5xl font-serif text-navy/80 hover:text-gold transition-all duration-300 py-3 relative group"
+                            style={{ transitionDelay: menuOpen ? `${index * 60}ms` : "0ms" }}
                         >
                             {link.label}
+                            <span className="absolute bottom-1 left-0 w-0 h-[2px] bg-gold group-hover:w-full transition-all duration-400" />
                         </Link>
                     ))}
+
                     <a
                         href="https://unitedshares.leaponline.com/online-education/florida/real-estate/sales-associate/pre-licensing/courses.html"
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() => setMobileOpen(false)}
-                        className="mt-4 px-6 py-4 bg-navy text-white font-medium text-center tracking-widest uppercase text-sm rounded"
+                        onClick={() => setMenuOpen(false)}
+                        className="mt-8 px-8 py-4 bg-navy text-white font-medium tracking-widest uppercase text-sm rounded hover:bg-navy-light transition-all duration-300"
                     >
                         Real Estate School
                     </a>
                 </div>
-            )}
+
+                {/* Bottom Contact Info */}
+                <div className="px-8 pb-10 flex flex-col sm:flex-row items-center justify-center gap-6 text-medium-gray text-xs tracking-wider">
+                    <a href="mailto:info@unitedshares.com" className="hover:text-gold transition-colors">info@unitedshares.com</a>
+                    <span className="hidden sm:block">|</span>
+                    <a href="tel:+14079961290" className="hover:text-gold transition-colors">+1 407 996 1290</a>
+                </div>
+            </div>
         </>
     );
 }
