@@ -38,10 +38,15 @@ export default function PortfolioGrid() {
     });
 
     return (
-        <section id="portfolio" className="py-24 bg-off-white">
-            <div className="max-w-7xl mx-auto px-6">
+        <section id="portfolio" className="relative py-24 overflow-hidden">
+            {/* Palm trees background */}
+            <div className="absolute inset-0 z-0">
+                <Image src="/assets/tropical-palms.png" alt="" fill className="object-cover" />
+                <div className="absolute inset-0 bg-white/90" />
+            </div>
 
-                {/* Header */}
+            <div className="relative z-10 max-w-7xl mx-auto px-6">
+
                 <div className="mb-12 md:flex md:items-end md:justify-between">
                     <div className="md:max-w-xl">
                         <FadeIn>
@@ -64,7 +69,6 @@ export default function PortfolioGrid() {
                     </FadeIn>
                 </div>
 
-                {/* Filters */}
                 <FadeIn delay={0.2}>
                     <div className="flex flex-wrap gap-2 mb-10">
                         {filters.map((f) => (
@@ -73,7 +77,7 @@ export default function PortfolioGrid() {
                                 onClick={() => setActiveFilter(f)}
                                 className={`px-5 py-2 text-xs tracking-wider uppercase font-medium rounded-full border transition-all duration-300 ${activeFilter === f
                                     ? "bg-navy text-white border-navy"
-                                    : "bg-white text-navy/60 border-border hover:border-navy/30"
+                                    : "bg-white/80 backdrop-blur-sm text-navy/60 border-border hover:border-navy/30"
                                     }`}
                             >
                                 {f}
@@ -82,18 +86,14 @@ export default function PortfolioGrid() {
                     </div>
                 </FadeIn>
 
-                {/* Grid */}
                 <StaggerContainer staggerDelay={0.08} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                     {filtered.map((project) => (
                         <StaggerItem key={project.name}>
-                            <div className="group cursor-pointer bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-500 border border-border">
-                                <div className="relative h-48 w-full overflow-hidden bg-off-white flex items-center justify-center">
-                                    <Building className="w-10 h-10 text-border group-hover:text-gold transition-colors duration-500" />
+                            <div className="group cursor-pointer bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-500 border border-border">
+                                <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-navy/10 to-gold/10 flex items-center justify-center">
+                                    <Building className="w-10 h-10 text-navy/20 group-hover:text-gold transition-colors duration-500" />
                                     {project.status !== "active" && (
-                                        <span className={`absolute top-3 right-3 text-[10px] tracking-widest uppercase font-medium px-3 py-1 rounded-full ${project.status === "sold"
-                                            ? "bg-red-500/90 text-white"
-                                            : "bg-gold text-white"
-                                            }`}>
+                                        <span className={`absolute top-3 right-3 text-[10px] tracking-widest uppercase font-medium px-3 py-1 rounded-full ${project.status === "sold" ? "bg-red-500/90 text-white" : "bg-gold text-white"}`}>
                                             {project.status === "sold" ? "Sold" : "Coming Soon"}
                                         </span>
                                     )}
@@ -111,15 +111,9 @@ export default function PortfolioGrid() {
                     ))}
                 </StaggerContainer>
 
-                {/* Tropical feature image */}
                 <FadeIn delay={0.2} className="mt-16">
                     <div className="relative rounded-xl overflow-hidden h-80 md:h-96">
-                        <Image
-                            src="/assets/tropical-pool-sunset.png"
-                            alt="Luxury tropical infinity pool at sunset"
-                            fill
-                            className="object-cover"
-                        />
+                        <Image src="/assets/tropical-pool-sunset.png" alt="Luxury tropical infinity pool at sunset" fill className="object-cover" />
                         <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/40 to-transparent" />
                         <div className="absolute inset-0 flex items-center p-10 md:p-16">
                             <div className="max-w-md">

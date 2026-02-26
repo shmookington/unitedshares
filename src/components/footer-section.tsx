@@ -1,6 +1,7 @@
 "use client";
 
 import { Youtube, Instagram, Facebook, Linkedin, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -11,7 +12,6 @@ export default function FooterSection() {
     const handleNewsletter = (e: React.FormEvent) => {
         e.preventDefault();
         if (email) {
-            // In production, wire this to Mailchimp/ConvertKit
             setSubscribed(true);
             setEmail("");
             setTimeout(() => setSubscribed(false), 4000);
@@ -19,8 +19,12 @@ export default function FooterSection() {
     };
 
     return (
-        <footer id="footer" className="bg-navy-dark pt-20 pb-10">
-            <div className="max-w-7xl mx-auto px-6">
+        <footer id="footer" className="relative pt-20 pb-10 overflow-hidden">
+            <div className="absolute inset-0 z-0">
+                <Image src="/assets/tropical-pool-sunset.png" alt="" fill className="object-cover" />
+                <div className="absolute inset-0 bg-navy-dark/95" />
+            </div>
+            <div className="relative z-10 max-w-7xl mx-auto px-6">
 
                 {/* Top Section */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 border-b border-white/10 pb-16">

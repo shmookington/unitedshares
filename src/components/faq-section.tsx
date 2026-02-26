@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
 
 const faqs = [
@@ -15,9 +16,14 @@ export default function FaqSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
-        <section id="faq" className="py-24 bg-off-white">
-            <div className="max-w-3xl mx-auto px-6">
+        <section id="faq" className="relative py-24 overflow-hidden">
+            {/* Lobby background */}
+            <div className="absolute inset-0 z-0">
+                <Image src="/assets/tropical-lobby.png" alt="" fill className="object-cover" />
+                <div className="absolute inset-0 bg-white/90" />
+            </div>
 
+            <div className="relative z-10 max-w-3xl mx-auto px-6">
                 <div className="text-center mb-12">
                     <FadeIn>
                         <div className="flex items-center justify-center gap-3 mb-4">
@@ -37,7 +43,7 @@ export default function FaqSection() {
                 <StaggerContainer staggerDelay={0.1} className="space-y-3">
                     {faqs.map((faq, index) => (
                         <StaggerItem key={index}>
-                            <div className={`border rounded-xl overflow-hidden transition-all duration-300 ${openIndex === index ? "bg-white border-navy/20 shadow-md" : "bg-white border-border hover:border-navy/15"}`}>
+                            <div className={`border rounded-xl overflow-hidden transition-all duration-300 backdrop-blur-sm ${openIndex === index ? "bg-white/95 border-navy/20 shadow-lg" : "bg-white/80 border-border hover:border-navy/15"}`}>
                                 <button
                                     onClick={() => setOpenIndex(openIndex === index ? null : index)}
                                     className="w-full text-left px-7 py-5 flex justify-between items-center group"

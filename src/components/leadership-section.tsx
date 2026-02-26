@@ -4,31 +4,21 @@ import Image from "next/image";
 import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
 
 const leaders = [
-    {
-        name: "Ahmed Hamada",
-        title: "Founder & CEO",
-        image: "/assets/team/ahmed-hamada.png",
-        desc: "25+ years of comprehensive real estate expertise spanning pre-development through exit strategies.",
-    },
-    {
-        name: "Ankur Garg",
-        title: "Chief Financial Officer",
-        image: "/assets/team/ankur-garg.png",
-        desc: "Distinguished financial executive with extensive corporate finance and strategic planning experience.",
-    },
-    {
-        name: "Omar Shawky",
-        title: "Chief Investment Officer",
-        image: "/assets/team/omar-shawky.png",
-        desc: "Seasoned investment strategist with deep expertise in real estate capital markets.",
-    },
+    { name: "Ahmed Hamada", title: "Founder & CEO", image: "/assets/team/ahmed-hamada.png", desc: "25+ years of comprehensive real estate expertise spanning pre-development through exit strategies." },
+    { name: "Ankur Garg", title: "Chief Financial Officer", image: "/assets/team/ankur-garg.png", desc: "Distinguished financial executive with extensive corporate finance and strategic planning experience." },
+    { name: "Omar Shawky", title: "Chief Investment Officer", image: "/assets/team/omar-shawky.png", desc: "Seasoned investment strategist with deep expertise in real estate capital markets." },
 ];
 
 export default function LeadershipSection() {
     return (
-        <section className="py-24 bg-off-white overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6">
+        <section className="relative py-24 overflow-hidden">
+            {/* Tropical palms background */}
+            <div className="absolute inset-0 z-0">
+                <Image src="/assets/tropical-palms.png" alt="" fill className="object-cover" />
+                <div className="absolute inset-0 bg-white/88" />
+            </div>
 
+            <div className="relative z-10 max-w-7xl mx-auto px-6">
                 <div className="text-center mb-16">
                     <FadeIn>
                         <div className="flex items-center justify-center gap-3 mb-4">
@@ -45,13 +35,7 @@ export default function LeadershipSection() {
                         <StaggerItem key={leader.name}>
                             <div className="group text-center">
                                 <div className="relative w-64 h-80 mx-auto rounded-xl overflow-hidden mb-6 shadow-lg">
-                                    <Image
-                                        src={leader.image}
-                                        alt={leader.name}
-                                        fill
-                                        className="object-cover object-top group-hover:scale-110 transition-transform duration-700"
-                                        sizes="(max-width: 768px) 80vw, 25vw"
-                                    />
+                                    <Image src={leader.image} alt={leader.name} fill className="object-cover object-top group-hover:scale-110 transition-transform duration-700" sizes="(max-width: 768px) 80vw, 25vw" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                                 </div>
                                 <h3 className="font-serif text-xl text-navy mb-1 group-hover:text-gold transition-colors duration-300">{leader.name}</h3>

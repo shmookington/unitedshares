@@ -1,6 +1,7 @@
 "use client";
 
 import { Briefcase, Building2, GraduationCap, BarChart3, Home, Wrench } from "lucide-react";
+import Image from "next/image";
 import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
 
 const services = [
@@ -14,8 +15,14 @@ const services = [
 
 export default function ServicesGrid() {
     return (
-        <section className="py-24 bg-white">
-            <div className="max-w-7xl mx-auto px-6">
+        <section className="relative py-24 overflow-hidden">
+            {/* Luxury lobby background */}
+            <div className="absolute inset-0 z-0">
+                <Image src="/assets/tropical-lobby.png" alt="" fill className="object-cover" />
+                <div className="absolute inset-0 bg-navy/85" />
+            </div>
+
+            <div className="relative z-10 max-w-7xl mx-auto px-6">
 
                 <div className="text-center mb-16">
                     <FadeIn>
@@ -25,9 +32,9 @@ export default function ServicesGrid() {
                             <AnimatedDivider className="h-[2px] w-10 bg-gold" />
                         </div>
                     </FadeIn>
-                    <TextReveal text="Our Core Services" className="font-serif text-3xl md:text-5xl text-navy mb-4 justify-center" tag="h2" />
+                    <TextReveal text="Our Core Services" className="font-serif text-3xl md:text-5xl text-white mb-4 justify-center" tag="h2" />
                     <FadeIn delay={0.3}>
-                        <p className="text-medium-gray font-light max-w-2xl mx-auto">
+                        <p className="text-white/60 font-light max-w-2xl mx-auto">
                             Vertically integrated — we handle every aspect of real estate, from sourcing to exit strategy.
                         </p>
                     </FadeIn>
@@ -36,12 +43,12 @@ export default function ServicesGrid() {
                 <StaggerContainer staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {services.map((service) => (
                         <StaggerItem key={service.title}>
-                            <div className="group bg-off-white border border-border rounded-xl p-8 hover:bg-navy hover:border-navy hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 h-full">
-                                <div className="w-14 h-14 rounded-xl bg-gold/10 group-hover:bg-gold/20 flex items-center justify-center mb-6 transition-colors duration-500">
+                            <div className="group bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-8 hover:bg-white/20 hover:border-gold/30 hover:-translate-y-2 transition-all duration-500 h-full">
+                                <div className="w-14 h-14 rounded-xl bg-gold/20 flex items-center justify-center mb-6 transition-colors duration-500">
                                     <service.icon className="w-6 h-6 text-gold" />
                                 </div>
-                                <h3 className="font-serif text-xl text-navy group-hover:text-white mb-3 transition-colors duration-500">{service.title}</h3>
-                                <p className="text-medium-gray group-hover:text-white/70 font-light text-sm leading-relaxed transition-colors duration-500">{service.desc}</p>
+                                <h3 className="font-serif text-xl text-white mb-3 transition-colors duration-500">{service.title}</h3>
+                                <p className="text-white/60 font-light text-sm leading-relaxed transition-colors duration-500">{service.desc}</p>
                             </div>
                         </StaggerItem>
                     ))}
