@@ -5,6 +5,7 @@ import WhatsAppButton from "@/components/whatsapp-button";
 import CookieConsent from "@/components/cookie-consent";
 import AnalyticsScripts from "@/components/analytics";
 
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -32,6 +33,7 @@ export default function RootLayout({
         className={`${inter.variable} ${playfairDisplay.variable} antialiased bg-white text-navy font-sans`}
       >
         {children}
+
         <WhatsAppButton />
         <CookieConsent />
       </body>
