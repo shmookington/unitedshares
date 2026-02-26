@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin, Mail, Phone, Send } from "lucide-react";
+import { MapPin, Mail, Phone, Send, Calendar, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import Navbar from "@/components/navbar";
 import FooterSection from "@/components/footer-section";
@@ -22,6 +22,12 @@ const contactInfo = [
         label: "Phone",
         items: ["+1 407 996 1290", "+1 407 777 3334"],
         links: ["tel:+14079961290", "tel:+14077773334"],
+    },
+    {
+        icon: MessageCircle,
+        label: "WhatsApp",
+        items: ["+1 407 996 1290"],
+        links: ["https://wa.me/14079961290?text=Hello%2C%20I%27m%20interested%20in%20learning%20more%20about%20United%20Shares."],
     },
 ];
 
@@ -86,6 +92,8 @@ export default function ContactPage() {
                                                     <a
                                                         key={idx}
                                                         href={info.links[idx]}
+                                                        target={info.label === "WhatsApp" ? "_blank" : undefined}
+                                                        rel={info.label === "WhatsApp" ? "noopener noreferrer" : undefined}
                                                         className="block text-navy/70 font-light hover:text-gold transition-colors duration-300"
                                                     >
                                                         {item}
@@ -108,6 +116,7 @@ export default function ContactPage() {
                                         { name: "Facebook", url: "https://www.facebook.com/unitedsharesofficial" },
                                         { name: "LinkedIn", url: "https://www.linkedin.com/company/united-shares/" },
                                         { name: "YouTube", url: "https://www.youtube.com/@unitedshares4469" },
+                                        { name: "TikTok", url: "https://www.tiktok.com/@unitedshares" },
                                     ].map((social) => (
                                         <a
                                             key={social.name}
@@ -140,13 +149,58 @@ export default function ContactPage() {
                 </div>
             </section>
 
+            {/* Schedule a Meeting */}
+            <section className="py-20 bg-off-white border-t border-border">
+                <div className="max-w-4xl mx-auto px-6 text-center">
+                    <div className="flex items-center justify-center gap-3 mb-4">
+                        <div className="h-[2px] w-10 bg-gold" />
+                        <span className="text-gold tracking-widest uppercase text-xs font-semibold">Schedule a Meeting</span>
+                        <div className="h-[2px] w-10 bg-gold" />
+                    </div>
+                    <h2 className="font-serif text-3xl md:text-5xl text-navy mb-4">
+                        Book a <span className="text-gold">Consultation</span>
+                    </h2>
+                    <p className="text-medium-gray font-light mb-8 max-w-xl mx-auto">
+                        Prefer to talk face-to-face? Schedule a meeting with one of our investment consultants at a time that works for you.
+                    </p>
+
+                    <div className="bg-white border border-border rounded-2xl p-8 shadow-sm">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div className="bg-off-white border border-border rounded-xl p-6 text-center">
+                                <Calendar className="w-8 h-8 text-gold mx-auto mb-3" />
+                                <h3 className="font-serif text-lg text-navy mb-1">Virtual Meeting</h3>
+                                <p className="text-medium-gray text-xs font-light">30-min video consultation via Zoom or Google Meet</p>
+                            </div>
+                            <div className="bg-off-white border border-border rounded-xl p-6 text-center">
+                                <Phone className="w-8 h-8 text-gold mx-auto mb-3" />
+                                <h3 className="font-serif text-lg text-navy mb-1">Phone Call</h3>
+                                <p className="text-medium-gray text-xs font-light">Quick 15-min call to discuss your investment goals</p>
+                            </div>
+                            <div className="bg-off-white border border-border rounded-xl p-6 text-center">
+                                <MapPin className="w-8 h-8 text-gold mx-auto mb-3" />
+                                <h3 className="font-serif text-lg text-navy mb-1">Office Visit</h3>
+                                <p className="text-medium-gray text-xs font-light">Visit our Orlando headquarters on International Drive</p>
+                            </div>
+                        </div>
+
+                        <a
+                            href="mailto:info@unitedshares.com?subject=Meeting%20Request&body=Hi%2C%20I%20would%20like%20to%20schedule%20a%20consultation.%20Please%20let%20me%20know%20available%20times."
+                            className="inline-flex items-center gap-3 bg-navy text-white px-10 py-4 rounded-lg text-sm font-medium tracking-wider uppercase hover:bg-navy-light transition-all duration-300"
+                        >
+                            <Calendar className="w-4 h-4" />
+                            Request a Meeting
+                        </a>
+                    </div>
+                </div>
+            </section>
+
             {/* Contact Form */}
-            <section className="py-24 bg-off-white">
+            <section className="py-24 bg-white border-t border-border">
                 <div className="max-w-4xl mx-auto px-6">
                     <div className="text-center mb-12">
                         <div className="flex items-center justify-center gap-3 mb-4">
                             <div className="h-[2px] w-10 bg-gold" />
-                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Reach Out</span>
+                            <span className="text-gold tracking-widest uppercase text-xs font-semibold">Send a Message</span>
                             <div className="h-[2px] w-10 bg-gold" />
                         </div>
                         <h2 className="font-serif text-3xl md:text-5xl text-navy mb-4">
@@ -159,7 +213,7 @@ export default function ContactPage() {
 
                     <form
                         onSubmit={handleSubmit}
-                        className="bg-white border border-border rounded-2xl p-8 md:p-12 space-y-6 shadow-sm"
+                        className="bg-off-white border border-border rounded-2xl p-8 md:p-12 space-y-6 shadow-sm"
                     >
                         <div className="h-1 bg-gold rounded-t-2xl -mt-8 md:-mt-12 -mx-8 md:-mx-12 mb-8 rounded-b-none" />
 
@@ -176,7 +230,7 @@ export default function ContactPage() {
                                         type={field.type}
                                         value={formData[field.key as keyof typeof formData]}
                                         onChange={(e) => setFormData({ ...formData, [field.key]: e.target.value })}
-                                        className="w-full bg-off-white border border-border rounded-xl px-5 py-3.5 text-navy font-light text-sm placeholder-medium-gray/40 focus:border-navy/40 focus:outline-none focus:ring-2 focus:ring-navy/10 transition-all duration-300"
+                                        className="w-full bg-white border border-border rounded-xl px-5 py-3.5 text-navy font-light text-sm placeholder-medium-gray/40 focus:border-navy/40 focus:outline-none focus:ring-2 focus:ring-navy/10 transition-all duration-300"
                                         placeholder={field.label}
                                     />
                                 </div>
@@ -195,7 +249,7 @@ export default function ContactPage() {
                                         type={field.type}
                                         value={formData[field.key as keyof typeof formData]}
                                         onChange={(e) => setFormData({ ...formData, [field.key]: e.target.value })}
-                                        className="w-full bg-off-white border border-border rounded-xl px-5 py-3.5 text-navy font-light text-sm placeholder-medium-gray/40 focus:border-navy/40 focus:outline-none focus:ring-2 focus:ring-navy/10 transition-all duration-300"
+                                        className="w-full bg-white border border-border rounded-xl px-5 py-3.5 text-navy font-light text-sm placeholder-medium-gray/40 focus:border-navy/40 focus:outline-none focus:ring-2 focus:ring-navy/10 transition-all duration-300"
                                         placeholder={field.label}
                                     />
                                 </div>
@@ -209,7 +263,7 @@ export default function ContactPage() {
                                 value={formData.message}
                                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                 rows={5}
-                                className="w-full bg-off-white border border-border rounded-xl px-5 py-3.5 text-navy font-light text-sm placeholder-medium-gray/40 focus:border-navy/40 focus:outline-none focus:ring-2 focus:ring-navy/10 transition-all duration-300 resize-none"
+                                className="w-full bg-white border border-border rounded-xl px-5 py-3.5 text-navy font-light text-sm placeholder-medium-gray/40 focus:border-navy/40 focus:outline-none focus:ring-2 focus:ring-navy/10 transition-all duration-300 resize-none"
                                 placeholder="How can we help you?"
                             />
                         </div>

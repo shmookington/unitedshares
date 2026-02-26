@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import WhatsAppButton from "@/components/whatsapp-button";
+import CookieConsent from "@/components/cookie-consent";
+import AnalyticsScripts from "@/components/analytics";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -25,11 +27,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <AnalyticsScripts />
       <body
         className={`${inter.variable} ${playfairDisplay.variable} antialiased bg-white text-navy font-sans`}
       >
         {children}
         <WhatsAppButton />
+        <CookieConsent />
       </body>
     </html>
   );

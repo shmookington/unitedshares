@@ -2,76 +2,108 @@
 
 import { Building, MapPin, ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 
-const properties = [
-    {
-        name: "BLISS",
-        location: "Orlando, Florida",
-        image: "/assets/properties/bliss.png",
-    },
-    {
-        name: "La Vista",
-        location: "Punta Cana",
-        image: "/assets/properties/lavista.png",
-    },
-    {
-        name: "Palazzo Del Lago",
-        location: "Hutchinson Island",
-        image: "/assets/properties/palazzo.png",
-    }
+const allProjects = [
+    { name: "La Vista Punta Cana", location: "Punta Cana, Dominican Republic", status: "active", type: "Branded Residences" },
+    { name: "BLISS at Fort Pierce", location: "Hutchinson Island, Florida", status: "active", type: "Residential" },
+    { name: "Lake Crossing Plaza", location: "Kissimmee, Florida", status: "active", type: "Commercial" },
+    { name: "Palazzo Del Lago", location: "Hutchinson Island, Florida", status: "active", type: "Luxury Residential" },
+    { name: "The Vue at Blue Lake", location: "Orlando, Florida", status: "active", type: "Mixed Use" },
+    { name: "Landings at Lake Jackson", location: "Sebring, Florida", status: "active", type: "Residential" },
+    { name: "Realm on I-Drive", location: "Orlando, Florida", status: "coming-soon", type: "Hospitality" },
+    { name: "DeBary", location: "DeBary, Florida", status: "active", type: "Residential" },
+    { name: "Homosassa", location: "Homosassa, Florida", status: "active", type: "Residential" },
+    { name: "Ivanhoe Village Palm Bay", location: "Palm Bay, Florida", status: "active", type: "Residential" },
+    { name: "Macy Island", location: "Florida", status: "active", type: "Development" },
+    { name: "Palmetto Point", location: "Florida", status: "active", type: "Residential" },
+    { name: "Spanish Waters", location: "Florida", status: "active", type: "Residential" },
+    { name: "Willamar Country Estate", location: "Florida", status: "active", type: "Estate" },
+    { name: "Wabasso Reserve", location: "Wabasso, Florida", status: "active", type: "Residential" },
+    { name: "Pointe Grand Apartments", location: "DeLand, Florida", status: "sold", type: "Multifamily" },
 ];
 
+const filters = ["All", "Active", "Coming Soon", "Sold"];
+
 export default function PortfolioGrid() {
+    const [activeFilter, setActiveFilter] = useState("All");
+
+    const filtered = allProjects.filter((p) => {
+        if (activeFilter === "All") return true;
+        if (activeFilter === "Active") return p.status === "active";
+        if (activeFilter === "Coming Soon") return p.status === "coming-soon";
+        if (activeFilter === "Sold") return p.status === "sold";
+        return true;
+    });
+
     return (
         <section id="portfolio" className="py-24 bg-off-white">
             <div className="max-w-7xl mx-auto px-6">
 
                 {/* Header */}
-                <div className="mb-16 md:flex md:items-end md:justify-between">
+                <div className="mb-12 md:flex md:items-end md:justify-between">
                     <div className="md:max-w-xl">
                         <div className="flex items-center gap-3 mb-4">
                             <div className="h-[2px] w-10 bg-gold" />
                             <span className="text-gold tracking-widest uppercase text-xs font-semibold">Our Developments</span>
                         </div>
                         <h2 className="font-serif text-3xl md:text-5xl text-navy mb-4">
-                            Exclusive Portfolio
+                            Active Portfolio
                         </h2>
                         <p className="text-medium-gray text-base font-light leading-relaxed">
-                            Discover exciting development opportunities with United Shares, where your investments flourish in the growing landscape of luxury real estate.
+                            {allProjects.length} developments across Florida and the Caribbean — from workforce housing to luxury branded residences.
                         </p>
                     </div>
                     <a href="/investments" className="hidden md:inline-flex items-center gap-2 mt-6 md:mt-0 text-navy font-medium text-sm tracking-wider uppercase hover:text-gold transition-colors">
-                        View All <ArrowRight className="w-4 h-4" />
+                        Invest With Us <ArrowRight className="w-4 h-4" />
                     </a>
                 </div>
 
-                {/* Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {properties.map((property) => (
-                        <div
-                            key={property.name}
-                            className="group cursor-pointer bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500 border border-border"
+                {/* Filters */}
+                <div className="flex flex-wrap gap-2 mb-10">
+                    {filters.map((f) => (
+                        <button
+                            key={f}
+                            onClick={() => setActiveFilter(f)}
+                            className={`px-5 py-2 text-xs tracking-wider uppercase font-medium rounded-full border transition-all duration-300 ${activeFilter === f
+                                ? "bg-navy text-white border-navy"
+                                : "bg-white text-navy/60 border-border hover:border-navy/30"
+                                }`}
                         >
-                            {/* Image */}
-                            <div className="relative h-72 w-full overflow-hidden">
-                                <Image
-                                    src={property.image}
-                                    alt={property.name}
-                                    fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                />
+                            {f}
+                        </button>
+                    ))}
+                </div>
+
+                {/* Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    {filtered.map((project) => (
+                        <div
+                            key={project.name}
+                            className="group cursor-pointer bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-500 border border-border"
+                        >
+                            {/* Image placeholder */}
+                            <div className="relative h-48 w-full overflow-hidden bg-off-white flex items-center justify-center">
+                                <Building className="w-10 h-10 text-border" />
+                                {/* Status badge */}
+                                {project.status !== "active" && (
+                                    <span className={`absolute top-3 right-3 text-[10px] tracking-widest uppercase font-medium px-3 py-1 rounded-full ${project.status === "sold"
+                                        ? "bg-red-500/90 text-white"
+                                        : "bg-gold text-white"
+                                        }`}>
+                                        {project.status === "sold" ? "Sold" : "Coming Soon"}
+                                    </span>
+                                )}
                             </div>
 
                             {/* Content */}
-                            <div className="p-6">
+                            <div className="p-5">
                                 <div className="flex items-center gap-2 mb-2 text-medium-gray">
-                                    <MapPin className="w-4 h-4 text-gold" />
-                                    <span className="text-xs uppercase tracking-widest font-medium">{property.location}</span>
+                                    <MapPin className="w-3.5 h-3.5 text-gold" />
+                                    <span className="text-[10px] uppercase tracking-widest font-medium">{project.location}</span>
                                 </div>
-                                <h3 className="font-serif text-2xl text-navy mb-3">{property.name}</h3>
-                                <div className="flex items-center text-gold font-medium text-sm tracking-wider uppercase group-hover:translate-x-1 transition-transform duration-300">
-                                    View Development <ArrowRight className="w-4 h-4 ml-2" />
-                                </div>
+                                <h3 className="font-serif text-lg text-navy mb-1 group-hover:text-gold transition-colors">{project.name}</h3>
+                                <span className="text-medium-gray text-xs font-light">{project.type}</span>
                             </div>
                         </div>
                     ))}
@@ -88,10 +120,10 @@ export default function PortfolioGrid() {
                     <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/40 to-transparent" />
                     <div className="absolute inset-0 flex items-center p-10 md:p-16">
                         <div className="max-w-md">
-                            <h3 className="font-serif text-3xl md:text-4xl text-white mb-3">Experience Luxury Living</h3>
-                            <p className="text-white/80 font-light mb-6">Premium residences designed for those who demand the finest in craftsmanship, location, and lifestyle.</p>
+                            <h3 className="font-serif text-3xl md:text-4xl text-white mb-3">Inquiry-Based Opportunities</h3>
+                            <p className="text-white/80 font-light mb-6">Every investor is unique. Contact us for personalized investment details, projected returns, and availability.</p>
                             <a href="/contact" className="inline-flex px-6 py-3 bg-gold text-white text-sm font-medium tracking-wider uppercase rounded hover:bg-gold-light transition-colors">
-                                Schedule a Tour
+                                Request Information
                             </a>
                         </div>
                     </div>
