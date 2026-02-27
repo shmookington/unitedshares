@@ -4,6 +4,7 @@ import { Building, MapPin, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
+import SilkBackground from "./silk-background";
 
 const allProjects = [
     { name: "La Vista Punta Cana", location: "Punta Cana, Dominican Republic", status: "active", type: "Branded Residences" },
@@ -38,12 +39,8 @@ export default function PortfolioGrid() {
     });
 
     return (
-        <section id="portfolio" className="relative py-24 overflow-hidden">
-            {/* Palm trees background */}
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-palms.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-white/90" />
-            </div>
+        <section id="portfolio" className="relative py-24 overflow-hidden silk-shimmer">
+            <SilkBackground variant="light" />
 
             <div className="relative z-10 max-w-7xl mx-auto px-6">
 

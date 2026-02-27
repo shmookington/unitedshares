@@ -1,17 +1,13 @@
 "use client";
 
 import { Search, MapPin, Building, ChevronDown } from "lucide-react";
-import Image from "next/image";
 import { FadeIn, ScaleIn, StaggerContainer, StaggerItem, TextReveal } from "./animations";
+import SilkBackground from "./silk-background";
 
 export default function IgxSearch() {
     return (
-        <section id="igx" className="relative w-full py-20 overflow-hidden">
-            {/* Tropical ocean background */}
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-ocean.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-navy/80" />
-            </div>
+        <section id="igx" className="relative w-full py-20 overflow-hidden silk-shimmer">
+            <SilkBackground variant="dark" />
 
             <div className="relative z-10 max-w-5xl mx-auto px-6">
                 <div className="text-center mb-10">

@@ -1,9 +1,9 @@
 "use client";
 
 import { Youtube, Instagram, Facebook, Linkedin, ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import SilkBackground from "./silk-background";
 
 export default function FooterSection() {
     const [email, setEmail] = useState("");
@@ -20,10 +20,7 @@ export default function FooterSection() {
 
     return (
         <footer id="footer" className="relative pt-20 pb-10 overflow-hidden">
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-pool-sunset.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-navy-dark/95" />
-            </div>
+            <SilkBackground variant="dark" />
             <div className="relative z-10 max-w-7xl mx-auto px-6">
 
                 {/* Top Section */}

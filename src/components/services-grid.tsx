@@ -1,8 +1,8 @@
 "use client";
 
 import { Briefcase, Building2, GraduationCap, BarChart3, Home, Wrench } from "lucide-react";
-import Image from "next/image";
 import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
+import SilkBackground from "./silk-background";
 
 const services = [
     { icon: Briefcase, title: "Real Estate Brokerage", desc: "Full-service residential and commercial brokerage across Florida and international markets." },
@@ -15,11 +15,8 @@ const services = [
 
 export default function ServicesGrid() {
     return (
-        <section className="relative py-24 overflow-hidden">
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-lobby.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-navy/85" />
-            </div>
+        <section className="relative py-24 overflow-hidden silk-shimmer">
+            <SilkBackground variant="dark" />
 
             <div className="relative z-10 max-w-7xl mx-auto px-6">
                 <div className="text-center mb-16">
@@ -41,7 +38,7 @@ export default function ServicesGrid() {
                 <StaggerContainer staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {services.map((service) => (
                         <StaggerItem key={service.title}>
-                            <div className="group bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-8 hover:bg-white/20 hover:border-gold/40 hover:-translate-y-3 hover:scale-[1.02] transition-all duration-500 h-full cursor-pointer">
+                            <div className="group bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-8 hover:bg-white/10 hover:border-gold/40 hover:-translate-y-3 hover:scale-[1.02] transition-all duration-500 h-full cursor-pointer">
                                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-gold/30 to-gold-light/10 flex items-center justify-center mb-6 group-hover:animate-wiggle transition-all duration-500">
                                     <service.icon className="w-6 h-6 text-gold" />
                                 </div>

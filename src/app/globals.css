@@ -248,3 +248,111 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #FF6B9D, #F5A623);
 }
+
+/* ═══ FLOWING SILK ANIMATION ═══ */
+
+@keyframes silk-drift-1 {
+  0% {
+    transform: translate(0%, 0%) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(5%, -3%) rotate(1deg);
+  }
+
+  50% {
+    transform: translate(-2%, 4%) rotate(-0.5deg);
+  }
+
+  75% {
+    transform: translate(-4%, -2%) rotate(0.5deg);
+  }
+
+  100% {
+    transform: translate(0%, 0%) rotate(0deg);
+  }
+}
+
+@keyframes silk-drift-2 {
+  0% {
+    transform: translate(0%, 0%) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(-4%, 5%) rotate(-1deg);
+  }
+
+  50% {
+    transform: translate(3%, -2%) rotate(0.5deg);
+  }
+
+  75% {
+    transform: translate(2%, 3%) rotate(-0.5deg);
+  }
+
+  100% {
+    transform: translate(0%, 0%) rotate(0deg);
+  }
+}
+
+@keyframes silk-drift-3 {
+  0% {
+    transform: translate(0%, 0%) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(3%, 4%) rotate(0.5deg);
+  }
+
+  50% {
+    transform: translate(-5%, -1%) rotate(-1deg);
+  }
+
+  75% {
+    transform: translate(1%, -3%) rotate(0.3deg);
+  }
+
+  100% {
+    transform: translate(0%, 0%) rotate(0deg);
+  }
+}
+
+@keyframes silk-shimmer-line {
+  0% {
+    transform: translateX(-100%) rotate(-45deg);
+  }
+
+  100% {
+    transform: translateX(200%) rotate(-45deg);
+  }
+}
+
+.silk-flow-1 {
+  animation: silk-drift-1 25s ease-in-out infinite;
+}
+
+.silk-flow-2 {
+  animation: silk-drift-2 30s ease-in-out infinite;
+}
+
+.silk-flow-3 {
+  animation: silk-drift-3 35s ease-in-out infinite;
+}
+
+/* Optional gold shimmer line across sections */
+.silk-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(-45deg,
+      transparent 40%,
+      rgba(245, 166, 35, 0.03) 45%,
+      rgba(255, 215, 0, 0.05) 50%,
+      rgba(245, 166, 35, 0.03) 55%,
+      transparent 60%);
+  animation: silk-shimmer-line 12s ease-in-out infinite;
+  pointer-events: none;
+}

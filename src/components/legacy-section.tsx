@@ -4,14 +4,12 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FadeIn, SlideIn, TextReveal, AnimatedDivider } from "./animations";
+import SilkBackground from "./silk-background";
 
 export default function LegacySection() {
     return (
-        <section className="relative py-24 overflow-hidden">
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-pool-sunset.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-navy/85" />
-            </div>
+        <section className="relative py-24 overflow-hidden silk-shimmer">
+            <SilkBackground variant="dark" />
 
             <div className="relative z-10 max-w-7xl mx-auto px-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
@@ -33,7 +31,7 @@ export default function LegacySection() {
 
                     <SlideIn direction="right">
                         <div className="grid grid-cols-2 gap-4">
-                            <Link href="/careers" className="group bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-8 hover:bg-white/20 hover:border-gold/40 hover:-translate-y-3 hover:scale-105 transition-all duration-500 text-center">
+                            <Link href="/careers" className="group bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-8 hover:bg-white/10 hover:border-gold/40 hover:-translate-y-3 hover:scale-105 transition-all duration-500 text-center">
                                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gold/30 to-gold-light/10 flex items-center justify-center mx-auto mb-3 group-hover:animate-wiggle">
                                     <span className="text-gold font-serif text-xl font-bold">$</span>
                                 </div>
@@ -41,7 +39,7 @@ export default function LegacySection() {
                                 <p className="text-white/50 text-xs font-light">Let&apos;s build wealth together</p>
                                 <ArrowRight className="w-4 h-4 text-white/30 mx-auto mt-4 group-hover:text-gold group-hover:translate-x-2 transition-all" />
                             </Link>
-                            <Link href="/brokerage" className="group bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-8 hover:bg-white/20 hover:border-gold/40 hover:-translate-y-3 hover:scale-105 transition-all duration-500 text-center">
+                            <Link href="/brokerage" className="group bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-8 hover:bg-white/10 hover:border-gold/40 hover:-translate-y-3 hover:scale-105 transition-all duration-500 text-center">
                                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gold/30 to-gold-light/10 flex items-center justify-center mx-auto mb-3 group-hover:animate-wiggle">
                                     <span className="text-gold font-serif text-xl font-bold">US</span>
                                 </div>
@@ -53,6 +51,7 @@ export default function LegacySection() {
                     </SlideIn>
                 </div>
 
+                {/* Accent tropical image — secondary, not background */}
                 <FadeIn>
                     <div className="relative rounded-2xl overflow-hidden h-80 md:h-[500px] group cursor-pointer">
                         <Image src="/assets/tropical-beach-villa.png" alt="Luxury tropical beachfront villa" fill className="object-cover group-hover:scale-110 transition-transform duration-1000" />

@@ -3,6 +3,7 @@
 import { Globe, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider, ScaleIn } from "./animations";
+import SilkBackground from "./silk-background";
 
 const recentProjects = [
     { name: "Red Sea Global", region: "Kingdom of Saudi Arabia", desc: "A Public Investment Fund subsidiary. One of the most ambitious developments in KSA offering hyper-luxury and luxury branded 434 residential units.", tag: "Hyper Luxury", image: "/assets/projects/red-sea-global.png" },
@@ -13,12 +14,8 @@ const recentProjects = [
 
 export default function ProjectsSection() {
     return (
-        <section className="relative py-24 overflow-hidden">
-            {/* Tropical beach background */}
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-beach-villa.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-white/92" />
-            </div>
+        <section className="relative py-24 overflow-hidden silk-shimmer">
+            <SilkBackground variant="light" />
 
             <div className="relative z-10 max-w-7xl mx-auto px-6">
                 <div className="mb-16">

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
+import SilkBackground from "./silk-background";
 
 const leaders = [
     { name: "Ahmed Hamada", title: "Founder & CEO", image: "/assets/team/ahmed-hamada.png", desc: "25+ years of comprehensive real estate expertise spanning pre-development through exit strategies." },
@@ -11,12 +12,8 @@ const leaders = [
 
 export default function LeadershipSection() {
     return (
-        <section className="relative py-24 overflow-hidden">
-            {/* Tropical palms background */}
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-palms.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-white/88" />
-            </div>
+        <section className="relative py-24 overflow-hidden silk-shimmer">
+            <SilkBackground variant="light" />
 
             <div className="relative z-10 max-w-7xl mx-auto px-6">
                 <div className="text-center mb-16">

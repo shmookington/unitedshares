@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
+import SilkBackground from "./silk-background";
 
 const steps = [
     { num: "01", title: "Find the Gold Mine", desc: "We scour the market for hidden gems — properties with MASSIVE upside that most people walk right past." },
@@ -14,17 +14,13 @@ const steps = [
 
 export default function VerticalIntegration() {
     return (
-        <section className="relative py-24 overflow-hidden">
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-ocean.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-navy/90" />
-            </div>
+        <section className="relative py-24 overflow-hidden silk-shimmer">
+            <SilkBackground variant="dark" />
 
             {/* Vibrant glow orbs */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
                 <div className="absolute w-96 h-96 -top-20 -left-20 bg-gold rounded-full blur-3xl opacity-10 animate-pulse" />
                 <div className="absolute w-80 h-80 -bottom-20 -right-20 bg-gold-light rounded-full blur-3xl opacity-10 animate-pulse" style={{ animationDelay: "1s" }} />
-                <div className="absolute w-64 h-64 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gold rounded-full blur-3xl opacity-5 animate-pulse" style={{ animationDelay: "2s" }} />
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-6">

@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import Image from "next/image";
 import { FadeIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
+import SilkBackground from "./silk-background";
 
 const faqs = [
     { question: "Do you offer property management services?", answer: "Yes, we provide comprehensive property management services ensuring asset preservation, high occupancy rates, and maximum return on investment for global real estate owners." },
@@ -16,12 +16,8 @@ export default function FaqSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
-        <section id="faq" className="relative py-24 overflow-hidden">
-            {/* Lobby background */}
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-lobby.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-white/90" />
-            </div>
+        <section id="faq" className="relative py-24 overflow-hidden silk-shimmer">
+            <SilkBackground variant="light" />
 
             <div className="relative z-10 max-w-3xl mx-auto px-6">
                 <div className="text-center mb-12">

@@ -1,19 +1,15 @@
 "use client";
 
 import { Handshake } from "lucide-react";
-import Image from "next/image";
 import { FadeIn, SlideIn, StaggerContainer, StaggerItem, TextReveal, AnimatedDivider } from "./animations";
+import SilkBackground from "./silk-background";
 
 const divisions = ["Advisory", "Development", "Capital", "Hospitality", "Construction", "Real Estate School", "Brokerage Sales & Marketing"];
 
 export default function PartnersSection() {
     return (
-        <section className="relative py-24 overflow-hidden">
-            {/* Ocean background */}
-            <div className="absolute inset-0 z-0">
-                <Image src="/assets/tropical-ocean.png" alt="" fill className="object-cover" />
-                <div className="absolute inset-0 bg-navy/80" />
-            </div>
+        <section className="relative py-24 overflow-hidden silk-shimmer">
+            <SilkBackground variant="dark" />
 
             <div className="relative z-10 max-w-7xl mx-auto px-6">
                 <div className="text-center mb-16">
