@@ -1,30 +1,20 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import SilkBackground from "./silk-background";
 
 export default function ParallaxHero() {
     return (
-        <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
-            {/* Background Video */}
-            <video autoPlay muted loop playsInline poster="/assets/tropical-beach-villa.png" className="absolute inset-0 w-full h-full object-cover z-0">
-                <source src="/assets/hero-video.mp4" type="video/mp4" />
-            </video>
+        <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden silk-shimmer">
+            {/* Silk background instead of tropical */}
+            <SilkBackground variant="hero" />
 
-            {/* Fallback image */}
-            <div className="absolute inset-0 z-[1]">
-                <Image src="/assets/tropical-beach-villa.png" alt="Luxury beachfront villa with infinity pool" fill className="object-cover object-center" priority quality={90} />
-            </div>
-
-            {/* Vibrant gradient overlay */}
-            <div className="absolute inset-0 z-[2] bg-gradient-to-r from-navy-dark/80 via-navy/50 to-transparent" />
-            <div className="absolute inset-0 z-[2] bg-gradient-to-t from-navy-dark/50 via-transparent to-navy-dark/30" />
-
-            {/* Animated glow spots */}
+            {/* Animated glow spots for depth */}
             <div className="absolute inset-0 z-[3] pointer-events-none overflow-hidden" aria-hidden="true">
-                <div className="absolute w-[600px] h-[600px] -top-40 -right-40 bg-gold/10 rounded-full blur-3xl animate-pulse" />
-                <div className="absolute w-[400px] h-[400px] bottom-20 right-1/4 bg-gold-light/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
+                <div className="absolute w-[600px] h-[600px] -top-40 -right-40 bg-gold/15 rounded-full blur-3xl animate-pulse" />
+                <div className="absolute w-[400px] h-[400px] bottom-20 right-1/4 bg-gold-light/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
+                <div className="absolute w-[500px] h-[500px] top-1/3 -left-40 bg-gold/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "3s" }} />
             </div>
 
             {/* Content */}
@@ -45,7 +35,7 @@ export default function ParallaxHero() {
                             className="h-[2px] w-10 bg-gold origin-left"
                         />
                         <span className="gradient-text tracking-[0.2em] uppercase text-sm font-bold">
-                            Your Ticket to Paradise
+                            Real Estate &amp; Investments
                         </span>
                     </motion.div>
 
@@ -74,7 +64,7 @@ export default function ParallaxHero() {
                         </motion.span>
                     </h1>
 
-                    {/* Energetic subtitle — no emojis */}
+                    {/* Energetic subtitle */}
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -82,7 +72,7 @@ export default function ParallaxHero() {
                         className="font-sans text-lg md:text-xl text-white/90 max-w-lg font-light leading-relaxed mb-10"
                     >
                         Luxury properties, killer returns, and a team that actually delivers.
-                        No corporate fluff — just <span className="text-gold-light font-semibold">real results</span> with <span className="text-gold-light font-semibold">tropical style</span>.
+                        No corporate fluff — just <span className="text-gold-light font-semibold">real results</span>.
                     </motion.p>
 
                     {/* Glowing CTA Buttons */}
@@ -106,7 +96,7 @@ export default function ParallaxHero() {
                         </Link>
                     </motion.div>
 
-                    {/* Fun animated badges — no emojis */}
+                    {/* Animated badges */}
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -128,7 +118,7 @@ export default function ParallaxHero() {
                     </motion.div>
                 </div>
 
-                {/* Stats — vibrant gradient numbers */}
+                {/* Stats */}
                 <div className="mt-20 flex flex-wrap gap-8 md:gap-12">
                     {[
                         { num: "12+", label: "Years Winning" },
@@ -148,7 +138,7 @@ export default function ParallaxHero() {
                 </div>
             </div>
 
-            {/* Bottom gradient */}
+            {/* Bottom gradient fade */}
             <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-navy-dark/50 to-transparent z-10" />
         </section>
     );
