@@ -37,7 +37,7 @@ export default function ProjectsSection() {
                     {recentProjects.map((project, index) => (
                         <StaggerItem key={project.name} className={index === 0 ? "lg:col-span-2 lg:row-span-2" : ""}>
                             <div className="group cursor-pointer h-full">
-                                <div className="bg-white/90 backdrop-blur-sm border border-border rounded-xl h-full hover:shadow-xl hover:-translate-y-2 transition-all duration-500 overflow-hidden flex flex-col">
+                                <div className="bg-white backdrop-blur-sm border border-border rounded-xl h-full hover:shadow-xl hover:-translate-y-2 transition-all duration-500 overflow-hidden flex flex-col">
                                     <div className={`relative w-full overflow-hidden ${index === 0 ? "h-64 lg:h-80" : "h-48"}`}>
                                         <Image src={project.image} alt={project.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" sizes={index === 0 ? "(max-width: 1024px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"} />
                                         <span className="absolute top-4 left-4 text-[10px] tracking-widest uppercase text-white bg-navy/80 backdrop-blur-sm rounded-full px-3 py-1.5 font-medium">{project.tag}</span>

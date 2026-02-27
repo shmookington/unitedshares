@@ -39,7 +39,7 @@ export default function FaqSection() {
                 <StaggerContainer staggerDelay={0.1} className="space-y-3">
                     {faqs.map((faq, index) => (
                         <StaggerItem key={index}>
-                            <div className={`border rounded-xl overflow-hidden transition-all duration-300 backdrop-blur-sm ${openIndex === index ? "bg-white/95 border-navy/20 shadow-lg" : "bg-white/80 border-border hover:border-navy/15"}`}>
+                            <div className={`border rounded-xl overflow-hidden transition-all duration-300 backdrop-blur-sm ${openIndex === index ? "bg-white border-navy/20 shadow-lg" : "bg-white border-border hover:border-navy/15"}`}>
                                 <button
                                     onClick={() => setOpenIndex(openIndex === index ? null : index)}
                                     className="w-full text-left px-7 py-5 flex justify-between items-center group"

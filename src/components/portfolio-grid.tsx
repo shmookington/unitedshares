@@ -74,7 +74,7 @@ export default function PortfolioGrid() {
                                 onClick={() => setActiveFilter(f)}
                                 className={`px-5 py-2 text-xs tracking-wider uppercase font-medium rounded-full border transition-all duration-300 ${activeFilter === f
                                     ? "bg-navy text-white border-navy"
-                                    : "bg-white/80 backdrop-blur-sm text-navy/60 border-border hover:border-navy/30"
+                                    : "bg-white backdrop-blur-sm text-navy/60 border-border hover:border-navy/30"
                                     }`}
                             >
                                 {f}
@@ -86,7 +86,7 @@ export default function PortfolioGrid() {
                 <StaggerContainer staggerDelay={0.08} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                     {filtered.map((project) => (
                         <StaggerItem key={project.name}>
-                            <div className="group cursor-pointer bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-500 border border-border">
+                            <div className="group cursor-pointer bg-white backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-500 border border-border">
                                 <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-navy/10 to-gold/10 flex items-center justify-center">
                                     <Building className="w-10 h-10 text-navy/20 group-hover:text-gold transition-colors duration-500" />
                                     {project.status !== "active" && (

@@ -2,8 +2,8 @@
 
 @theme {
   --color-white: #FFFFFF;
-  --color-off-white: #F7F8FA;
-  --color-light-gray: #F0F1F3;
+  --color-off-white: #FFFFFF;
+  --color-light-gray: #FFFFFF;
   --color-border: #E5E7EB;
   --color-medium-gray: #6B7280;
   --color-charcoal: #333333;
@@ -12,10 +12,6 @@
   --color-navy-dark: #0F1D33;
   --color-gold: #F5A623;
   --color-gold-light: #FFD700;
-  --color-hot-pink: #FF6B9D;
-  --color-electric-blue: #00D4FF;
-  --color-lime: #ADFF2F;
-  --color-sunset: #FF6F61;
 
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
@@ -212,7 +208,7 @@ body {
 
 /* Gradient text shimmer */
 .gradient-text {
-  background: linear-gradient(90deg, #F5A623, #FFD700, #FF6B9D, #F5A623);
+  background: linear-gradient(90deg, #F5A623, #FFD700, #F5A623, #FFD700);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -231,22 +227,22 @@ body {
   box-shadow: 0 0 30px rgba(245, 166, 35, 0.8), 0 0 60px rgba(245, 166, 35, 0.4);
 }
 
-/* Party scrollbar */
+/* Elegant scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: linear-gradient(180deg, #1B2A4A, #0F1D33);
+  background: #FFFFFF;
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #F5A623, #FFD700);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #FF6B9D, #F5A623);
+  background: linear-gradient(180deg, #D4901F, #F5A623);
 }
 
 /* ═══ FLOWING SILK ANIMATION ═══ */

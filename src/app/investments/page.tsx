@@ -95,7 +95,7 @@ export default function InvestmentsPage() {
                                 Welcome to the gateway of your real estate investment dreams – United Shares. We are your trusted partner in navigating the dynamic world of real estate investments. Join us on this exciting journey, and let&apos;s build your real estate portfolio together.
                             </p>
                         </div>
-                        <div className="bg-white/80 backdrop-blur-sm border border-border rounded-2xl overflow-hidden aspect-video shadow-lg">
+                        <div className="bg-white backdrop-blur-sm border border-border rounded-2xl overflow-hidden aspect-video shadow-lg">
                             <iframe src="https://player.vimeo.com/video/880224812?h=12345" width="100%" height="100%" frameBorder="0" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="w-full h-full" title="United Shares Investments Video" />
                         </div>
                     </div>
@@ -155,7 +155,7 @@ export default function InvestmentsPage() {
                             We are committed to helping you achieve your goals. Reach out and let&apos;s start a conversation that leads to your real estate success.
                         </p>
                     </div>
-                    <form onSubmit={handleSubmit} className="bg-white/80 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12 space-y-6 shadow-lg">
+                    <form onSubmit={handleSubmit} className="bg-white backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12 space-y-6 shadow-lg">
                         <div className="h-1 bg-gradient-to-r from-gold to-gold-light rounded-t-2xl -mt-8 md:-mt-12 -mx-8 md:-mx-12 mb-8 rounded-b-none" />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {[
@@ -249,7 +249,7 @@ export default function InvestmentsPage() {
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
                         {partners.map((partner) => (
-                            <div key={partner} className="bg-white/80 backdrop-blur-sm border border-border rounded-xl p-8 flex items-center justify-center hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 group cursor-pointer">
+                            <div key={partner} className="bg-white backdrop-blur-sm border border-border rounded-xl p-8 flex items-center justify-center hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 group cursor-pointer">
                                 <span className="text-navy/50 text-sm tracking-wider font-medium text-center group-hover:text-gold transition-colors duration-300">{partner}</span>
                             </div>
                         ))}

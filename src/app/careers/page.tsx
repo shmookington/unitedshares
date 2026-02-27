@@ -38,7 +38,7 @@ export default function BecomeAgentPage() {
                             </a>
                         </div>
                         <div>
-                            <div className="bg-white/80 backdrop-blur-sm border border-border rounded-2xl p-10 shadow-lg relative overflow-hidden">
+                            <div className="bg-white backdrop-blur-sm border border-border rounded-2xl p-10 shadow-lg relative overflow-hidden">
                                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-light" />
                                 <Users className="w-10 h-10 text-gold mb-6" />
                                 <h3 className="font-serif text-2xl text-navy mb-2">Join us on our mission</h3>

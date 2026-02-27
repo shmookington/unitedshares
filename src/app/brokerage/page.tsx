@@ -48,7 +48,7 @@ export default function BrokeragePage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {services.map((service) => (
-                            <div key={service.title} className="group bg-white/80 backdrop-blur-sm border border-border rounded-xl p-8 hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 cursor-pointer">
+                            <div key={service.title} className="group bg-white backdrop-blur-sm border border-border rounded-xl p-8 hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-gold/20 to-gold-light/5 flex items-center justify-center mb-6 group-hover:animate-wiggle">
                                     <service.icon className="w-6 h-6 text-gold" />
                                 </div>
@@ -97,7 +97,7 @@ export default function BrokeragePage() {
                             "In-house development and investment advisory",
                             "Dedicated team of 41+ professionals",
                         ].map((item) => (
-                            <div key={item} className="flex items-start gap-3 bg-white/80 backdrop-blur-sm border border-border rounded-xl p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                            <div key={item} className="flex items-start gap-3 bg-white backdrop-blur-sm border border-border rounded-xl p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                                 <CheckCircle className="w-5 h-5 text-gold mt-0.5 shrink-0" />
                                 <span className="text-navy font-light">{item}</span>
                             </div>

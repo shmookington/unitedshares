@@ -50,7 +50,7 @@ export default function ContactPage() {
                 <div className="relative z-10 max-w-7xl mx-auto px-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {contactInfo.map((info) => (
-                            <div key={info.label} className="bg-white/80 backdrop-blur-sm border border-border rounded-xl p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 cursor-pointer group">
+                            <div key={info.label} className="bg-white backdrop-blur-sm border border-border rounded-xl p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 cursor-pointer group">
                                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold/20 to-gold-light/5 flex items-center justify-center mb-4 group-hover:animate-wiggle">
                                     <info.icon className="w-5 h-5 text-gold" />
                                 </div>
@@ -93,7 +93,7 @@ export default function ContactPage() {
                             Fill out the form below and our team will get back to you within 24 hours.
                         </p>
                     </div>
-                    <form onSubmit={handleSubmit} className="bg-white/80 backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12 space-y-6 shadow-lg">
+                    <form onSubmit={handleSubmit} className="bg-white backdrop-blur-sm border border-border rounded-2xl p-8 md:p-12 space-y-6 shadow-lg">
                         <div className="h-1 bg-gradient-to-r from-gold to-gold-light rounded-t-2xl -mt-8 md:-mt-12 -mx-8 md:-mx-12 mb-8 rounded-b-none" />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {[

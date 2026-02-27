@@ -61,7 +61,7 @@ export default function AboutPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {expertise.map((item) => (
-                            <div key={item.title} className="group bg-white/80 backdrop-blur-sm border border-border rounded-xl p-8 hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 cursor-pointer">
+                            <div key={item.title} className="group bg-white backdrop-blur-sm border border-border rounded-xl p-8 hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-gold/20 to-gold-light/5 flex items-center justify-center mb-6 group-hover:animate-wiggle">
                                     <item.icon className="w-6 h-6 text-gold" />
                                 </div>
@@ -118,7 +118,7 @@ export default function AboutPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {values.map((value) => (
-                            <div key={value.title} className="group bg-white/80 backdrop-blur-sm border border-border rounded-xl p-8 hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 cursor-pointer">
+                            <div key={value.title} className="group bg-white backdrop-blur-sm border border-border rounded-xl p-8 hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-gold/20 to-gold-light/5 flex items-center justify-center mb-6 group-hover:animate-wiggle">
                                     <value.icon className="w-6 h-6 text-gold" />
                                 </div>
