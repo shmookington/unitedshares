@@ -2,20 +2,24 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import SilkBackground from "./silk-background";
 
 export default function ParallaxHero() {
     return (
-        <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden silk-shimmer">
-            {/* Silk background instead of tropical */}
-            <SilkBackground variant="hero" />
+        <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+            {/* Video Background — fullscreen, autoplaying, muted, looping */}
+            <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="absolute inset-0 w-full h-full object-cover z-0"
+            >
+                <source src="/assets/hero-video.mp4" type="video/mp4" />
+            </video>
 
-            {/* Animated glow spots for depth */}
-            <div className="absolute inset-0 z-[3] pointer-events-none overflow-hidden" aria-hidden="true">
-                <div className="absolute w-[600px] h-[600px] -top-40 -right-40 bg-gold/15 rounded-full blur-3xl animate-pulse" />
-                <div className="absolute w-[400px] h-[400px] bottom-20 right-1/4 bg-gold-light/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
-                <div className="absolute w-[500px] h-[500px] top-1/3 -left-40 bg-gold/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "3s" }} />
-            </div>
+            {/* Dark overlay so text is readable */}
+            <div className="absolute inset-0 z-[1] bg-navy-dark/60" />
+            <div className="absolute inset-0 z-[1] bg-gradient-to-t from-navy-dark/80 via-transparent to-navy-dark/40" />
 
             {/* Content */}
             <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-32">
@@ -64,7 +68,7 @@ export default function ParallaxHero() {
                         </motion.span>
                     </h1>
 
-                    {/* Energetic subtitle */}
+                    {/* Subtitle */}
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -75,7 +79,7 @@ export default function ParallaxHero() {
                         No corporate fluff — just <span className="text-gold-light font-semibold">real results</span>.
                     </motion.p>
 
-                    {/* Glowing CTA Buttons */}
+                    {/* CTA Buttons */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -90,13 +94,13 @@ export default function ParallaxHero() {
                         </Link>
                         <Link
                             href="/contact"
-                            className="px-10 py-5 border-2 border-gold/60 text-white font-bold text-sm tracking-[0.15em] uppercase rounded-xl hover:bg-gold/20 hover:scale-105 hover:border-gold transition-all duration-300 text-center"
+                            className="px-10 py-5 border-2 border-white/40 text-white font-bold text-sm tracking-[0.15em] uppercase rounded-xl hover:bg-white/10 hover:scale-105 hover:border-white/70 transition-all duration-300 text-center backdrop-blur-sm"
                         >
                             Let&apos;s Talk
                         </Link>
                     </motion.div>
 
-                    {/* Animated badges */}
+                    {/* Badges */}
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -109,8 +113,7 @@ export default function ParallaxHero() {
                                 initial={{ opacity: 0, scale: 0 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 2.2 + i * 0.2, type: "spring", bounce: 0.5 }}
-                                className="inline-flex items-center bg-white/10 backdrop-blur-sm border border-gold/30 rounded-full px-5 py-2 text-gold-light text-xs font-bold tracking-wider animate-glow-pulse"
-                                style={{ animationDelay: `${i * 0.7}s` }}
+                                className="inline-flex items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-5 py-2 text-white/80 text-xs font-bold tracking-wider"
                             >
                                 {badge}
                             </motion.span>
@@ -138,8 +141,8 @@ export default function ParallaxHero() {
                 </div>
             </div>
 
-            {/* Bottom gradient fade */}
-            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-navy-dark/50 to-transparent z-10" />
+            {/* Bottom gradient fade to white */}
+            <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white to-transparent z-10" />
         </section>
     );
 }
